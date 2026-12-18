@@ -787,8 +787,17 @@ projectCards.forEach((project) => {
         });
     };
 
-    // 카드 어디를 눌러도 열리고, 키보드는 "Explore Project" 버튼으로 엽니다.
-    project.addEventListener("click", openProject);
+    // GitHub 링크가 있는 카드는 새 탭에서 저장소를 열고, 없는 카드는 상세 모달을 엽니다.
+    // 키보드는 카드 안의 버튼/링크로 엽니다.
+    const repoURL = project.dataset.projectUrl;
+    project.addEventListener("click", (event) => {
+        if (!repoURL) {
+            openProject();
+            return;
+        }
+        if (event.target.closest("a")) return;
+        window.open(repoURL, "_blank", "noopener");
+    });
 });
 
 // ==============================
