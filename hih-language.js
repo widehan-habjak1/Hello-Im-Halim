@@ -315,6 +315,8 @@
         ["Python · Web-Simulator", "Python · 웹 시뮬레이터"],
         ["Explore Project", "프로젝트 살펴보기"],
         ["View on GitHub", "GitHub에서 보기"],
+        ["Halimawwah", "할림아우와"],
+        ["A portfolio site I built in my web programming class, with pages for my experiences, stacks, books, and communities.", "웹프로그래밍 수업 시간에 만든 포트폴리오 사이트. 경험, 스택, 책, 커뮤니티 페이지로 구성했습니다."],
         ["Hello, I'm Halim (HIH)", "안녕하세요, 할림입니다 (HIH)"],
         ["My bilingual portfolio website — the site you're on right now, rebuilt from my own Figma design.", "지금 보고 있는 한국어·영어 포트폴리오 사이트. 직접 만든 Figma 디자인으로 새로 만들었습니다."],
         ["Halim Autonomous Intelligence: a multi-agent AI where a core agent hands each request to research, school, developer, business, and personal agents.", "Halim Autonomous Intelligence: 코어 에이전트가 요청을 리서치·스쿨·개발자·비즈니스·퍼스널 에이전트에게 나눠 맡기는 멀티 에이전트 AI."],
