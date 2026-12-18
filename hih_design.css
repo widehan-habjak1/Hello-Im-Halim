@@ -770,6 +770,7 @@ html[lang="ko"] body {
 }
 
 .stack-tile {
+    position: relative;
     height: 200px;
     padding: 28px;
     display: flex;
@@ -2630,4 +2631,29 @@ html[lang="ko"] body {
    다시 보이게 하려면 이 규칙과 .vercelignore의 hih-career_exp.html 줄을 지우세요. */
 .feature-career {
     display: none !important;
+}
+
+/* 스택 카드 오른쪽 위의 로고. 흰 배경 로고(C·CSS)도 자연스럽게 보이도록 흰 타일 위에 놓습니다. */
+.stack-logo {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-sm);
+    background: var(--surface-card);
+    box-shadow: 0 8px 20px #050f4d33;
+    transition: transform 220ms var(--ease-out);
+}
+
+.stack-logo img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.stack-tile:hover .stack-logo {
+    transform: rotate(-6deg) scale(1.05);
 }
