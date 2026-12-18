@@ -650,15 +650,15 @@ html[lang="ko"] body {
 }
 
 .statement-row {
-    display: grid;
-    grid-template-columns: 340px minmax(0, 1fr);
-    align-items: start;
-    gap: 40px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
 }
 
-/* 제목이 아래 bento의 가운데 열(통계·인용 카드)과 같은 선에서 시작합니다. */
+/* 라벨 바로 아래, 사진 카드와 같은 왼쪽 선에서 제목이 시작합니다. */
 .statement {
-    max-width: 780px;
+    max-width: 860px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -2331,7 +2331,6 @@ html[lang="ko"] body {
     .hero-fade { display: none; }
 
     .bento { grid-template-columns: 280px minmax(0, 1fr); }
-    .statement-row { grid-template-columns: 280px minmax(0, 1fr); }
     .strength-card { grid-column: 1 / -1; }
 
     .growth-preview { grid-template-columns: 400px minmax(0, 1fr); }
@@ -2398,7 +2397,6 @@ html[lang="ko"] body {
 
     .site-header { position: absolute; }
 
-    .statement-row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .growth-preview,
     .intro-row,
