@@ -63,11 +63,7 @@ if (navLinks && navActions) {
     menuButton.setAttribute("aria-label", t("Open menu"));
     menuButton.setAttribute("aria-expanded", "false");
     menuButton.setAttribute("aria-controls", navLinks.id);
-    menuButton.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"></path>
-        </svg>
-    `;
+    menuButton.innerHTML = `<span class="ms" aria-hidden="true" translate="no">menu</span>`;
 
     menuScrim.className = "menu-scrim";
     document.body.prepend(menuScrim);
@@ -191,8 +187,7 @@ const escapeHTML = (value = "") => String(value)
 // 디자인의 Button 컴포넌트(알약 라벨 + 동그란 화살표)를 링크로 만듭니다.
 // label은 이미 안전한 문자열(t()의 결과)이어야 합니다.
 const buttonHTML = (label, attributes, variant = "") => {
-    const arrow = ["btn--light", "btn--outline"].includes(variant) ? "icon-arrow-ink.svg" : "icon-arrow-white.svg";
-    return `<a class="btn ${variant}" ${attributes}><span class="btn-label">${label}</span><span class="btn-arrow" aria-hidden="true"><img src="assets/${arrow}" width="16" height="16" alt=""></span></a>`;
+        return `<a class="btn ${variant}" ${attributes}><span class="btn-label">${label}</span><span class="btn-arrow" aria-hidden="true"><span class="ms" translate="no">arrow_outward</span></span></a>`;
 };
 
 // ==============================
@@ -210,7 +205,7 @@ const openModal = (getContent, onClose) => {
         const hadFocus = overlay.contains(document.activeElement);
         overlay.innerHTML = `
         <section class="modal-card" role="dialog" aria-modal="true" aria-label="${safeTitle}">
-            <button class="modal-close" type="button" aria-label="${t("Close")}">×</button>
+            <button class="modal-close" type="button" aria-label="${t("Close")}"><span class="ms" aria-hidden="true" translate="no">close</span></button>
             <p class="eyebrow">${escapeHTML(subtitle)}</p>
             <h2>${safeTitle}</h2>
             <p>${escapeHTML(body)}</p>
