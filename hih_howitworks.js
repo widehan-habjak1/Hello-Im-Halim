@@ -8,42 +8,9 @@ const t = (message, values = {}) => {
 };
 
 // ==============================
-// 1. 스크롤 등장 애니메이션 대상
+// 1. 애니메이션
 // ==============================
-// 아래 선택자에 해당하는 요소들은 화면에 들어올 때 reveal 애니메이션이 붙습니다.
-const revealSelectors = [
-    ".hero-copy",
-    ".hero-visual",
-    ".hero-stats",
-    ".page-hero .eyebrow",
-    ".page-hero .h1",
-    ".page-hero .body-lg",
-    ".page-hero .btn-row",
-    ".page-hero .pill-tabs",
-    ".statement-row",
-    ".bento > *",
-    ".section-head",
-    ".stack-tile",
-    ".recent-row",
-    ".growth-intro",
-    ".step-row",
-    ".portrait-card",
-    ".intro-copy",
-    ".trio .card",
-    ".strength-tile",
-    ".form-card",
-    ".archive-card",
-    ".activity-card",
-    ".awards-intro",
-    ".award-row",
-    ".project-card",
-    ".journey-step",
-    ".journey-detail",
-    ".how-card",
-    ".bio-form",
-    ".footer-cta",
-    ".footer-tiles a"
-];
+// 스크롤 등장, 숫자 카운트, 패럴랙스, 마우스 기울기는 모두 hih-motion.js에 있습니다.
 
 // ==============================
 // 2. 메뉴 버튼 / 상단 내비게이션
@@ -105,40 +72,6 @@ if (navLinks && navActions) {
 }
 
 
-// ==============================
-// 3. 스크롤 등장 애니메이션 실행
-// ==============================
-// IntersectionObserver는 요소가 화면 안에 들어왔는지 감시하는 브라우저 기능입니다.
-const revealItems = document.querySelectorAll(revealSelectors.join(","));
-
-revealItems.forEach((item, index) => {
-    item.classList.add("reveal");
-    item.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 70}ms`);
-});
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            const item = entry.target;
-            item.classList.add("is-visible");
-            observer.unobserve(item);
-            // 등장 애니메이션이 끝나면 reveal 클래스를 지워서
-            // 카드 자체의 hover 애니메이션(살짝 떠오르기 등)이 다시 동작하게 합니다.
-            const finish = (event) => {
-                if (event.target !== item || event.propertyName !== "opacity") return;
-                item.removeEventListener("transitionend", finish);
-                item.classList.remove("reveal", "is-visible");
-                item.style.removeProperty("--reveal-delay");
-            };
-            item.addEventListener("transitionend", finish);
-        }
-    });
-}, {
-    threshold: 0.18,
-    rootMargin: "0px 0px -8% 0px"
-});
-
-revealItems.forEach((item) => observer.observe(item));
 
 // ==============================
 // 4. 짧은 알림 Toast 기능

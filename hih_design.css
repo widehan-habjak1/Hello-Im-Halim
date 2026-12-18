@@ -563,8 +563,8 @@ html[lang="ko"] body {
 }
 
 .tag-float--uiux { --r: -12deg; left: -207px; top: 275px; }
-.tag-float--history { --r: 14deg; left: 241px; top: 147px; animation-delay: -1.8s; }
-.tag-float--origin { --r: -8deg; left: 297px; top: 430px; animation-delay: -3.4s; }
+.tag-float--history { --r: 14deg; left: 241px; top: 147px; }
+.tag-float--origin { --r: -8deg; left: 297px; top: 430px; }
 
 .hero-fade {
     position: absolute;
@@ -1752,7 +1752,10 @@ html[lang="ko"] body {
     content: "";
     flex: 1;
     width: 2px;
-    background: var(--brand-300);
+    /* 스크롤한 만큼(--fill, JS가 바꿈) 진한 파랑으로 채워집니다. */
+    background:
+        linear-gradient(var(--brand-500), var(--brand-500)) top / 100% calc(var(--fill, 0) * 100%) no-repeat,
+        var(--brand-300);
 }
 
 .journey-step:last-child .journey-rail::after {
@@ -2116,31 +2119,183 @@ html[lang="ko"] body {
 }
 
 /* =========================================================
-   Motion: scroll reveal (kept from HIH 3.0) + hover lift
+   Motion
+   1) 첫 화면 등장 (CSS만으로 동작)  2) 페이지 전환
+   3) 스크롤 등장 (hih-motion.js가 data-motion을 붙임)  4) 마우스 반응
+   "동작 줄이기" 설정에서는 전부 꺼집니다(맨 아래 prefers-reduced-motion).
    ========================================================= */
-.reveal {
-    opacity: 0;
-    transform: translateY(28px) scale(0.985);
+:root {
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 큰 배경 글자는 스크롤하면 천천히 내려가며 흐려집니다(--fade는 JS가 바꿈). */
+.hero-word { opacity: calc(0.85 * var(--fade, 1)); }
+.page-word { opacity: var(--fade, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* ---------- 1) 첫 화면 등장 ----------
+       animation-fill-mode: backwards → 시작 전에만 숨기고, 끝나면 원래 스타일로 돌아갑니다. */
+    @keyframes in-down {
+        from { opacity: 0; transform: translateY(-32px); }
+    }
+
+    @keyframes in-rise {
+        from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
+    }
+
+    @keyframes in-right {
+        from { opacity: 0; transform: translateX(56px) scale(0.96); }
+    }
+
+    @keyframes in-word {
+        from { opacity: 0; transform: translateX(-50%) translateY(80px) scale(1.12); filter: blur(16px); }
+    }
+
+    @keyframes in-grow {
+        from { transform: scaleY(0); }
+    }
+
+    @keyframes in-photo {
+        from { opacity: 0; transform: translateY(90px) scale(0.94); }
+    }
+
+    @keyframes in-pop {
+        from { opacity: 0; transform: rotate(var(--r)) scale(0.3); }
+    }
+
+    .site-header { animation: in-down 900ms var(--ease-expo) backwards; }
+
+    .hero-word,
+    .page-word { animation: in-word 1600ms var(--ease-expo) 50ms backwards; }
+
+    .hero-arch {
+        transform-origin: 50% 100%;
+        animation: in-grow 1300ms var(--ease-expo) 200ms backwards;
+    }
+
+    .hero-photo { animation: in-photo 1400ms var(--ease-expo) 380ms backwards; }
+
+    .hero-copy > *,
+    .page-hero > :not(.page-word) { animation: in-rise 1000ms var(--ease-expo) backwards; }
+
+    .hero-copy > :nth-child(1),
+    .page-hero > :not(.page-word):nth-child(2) { animation-delay: 300ms; }
+    .hero-copy > :nth-child(2),
+    .page-hero > :not(.page-word):nth-child(3) { animation-delay: 400ms; }
+    .hero-copy > :nth-child(3),
+    .page-hero > :not(.page-word):nth-child(4) { animation-delay: 500ms; }
+    .hero-copy > :nth-child(4),
+    .page-hero > :not(.page-word):nth-child(5) { animation-delay: 620ms; }
+    .hero-copy > :nth-child(5),
+    .page-hero > :not(.page-word):nth-child(6) { animation-delay: 740ms; }
+
+    .hero-stats .stat { animation: in-right 1000ms var(--ease-expo) 560ms backwards; }
+    .hero-stats .stat:nth-child(2) { animation-delay: 680ms; }
+
+    .hero-location { animation: in-rise 1000ms var(--ease-expo) 900ms backwards; }
+
+    /* 떠 있는 태그: 톡 튀어나온 뒤 둥둥 떠다닙니다. */
+    .tag-float {
+        --pd: 950ms;
+        animation:
+            in-pop 800ms var(--ease-spring) var(--pd) backwards,
+            tag-float 5.5s ease-in-out calc(var(--pd) + 800ms) infinite;
+    }
+
+    .tag-float--history { --pd: 1100ms; }
+    .tag-float--origin { --pd: 1250ms; }
+
+    /* ---------- 2) 페이지 전환 (Chrome·Edge·Safari) ----------
+       다른 메뉴로 이동하면 지금 화면은 흐려지며 올라가고, 새 화면이 자연스럽게 이어집니다. */
+    @view-transition {
+        navigation: auto;
+    }
+
+    @keyframes vt-out {
+        to { opacity: 0; transform: translateY(-28px) scale(0.98); filter: blur(8px); }
+    }
+
+    @keyframes vt-in {
+        from { opacity: 0; }
+    }
+
+    ::view-transition-old(root) { animation: vt-out 380ms var(--ease-out) both; }
+    ::view-transition-new(root) { animation: vt-in 420ms ease 120ms both; }
+}
+
+/* ---------- 3) 스크롤 등장 ----------
+   .motion-ready는 JS가 켜졌을 때만 붙으므로, JS가 없으면 모든 내용이 그대로 보입니다. */
+.motion-ready [data-motion] {
     transition:
-        opacity 700ms ease,
-        transform 700ms var(--ease-out);
-    transition-delay: var(--reveal-delay, 0ms);
+        opacity 900ms var(--ease-expo),
+        transform 1100ms var(--ease-expo),
+        filter 900ms var(--ease-expo),
+        clip-path 1100ms var(--ease-expo);
+    transition-delay: var(--md, 0ms);
 }
 
-.reveal.is-visible {
+.motion-ready [data-motion]:not(.in-view) { opacity: 0; }
+.motion-ready [data-motion="fade"]:not(.in-view) { transform: translateY(14px); }
+.motion-ready [data-motion="rise"]:not(.in-view) { transform: translateY(56px); }
+.motion-ready [data-motion="left"]:not(.in-view) { transform: translateX(-72px); }
+.motion-ready [data-motion="right"]:not(.in-view) { transform: translateX(72px); }
+.motion-ready [data-motion="zoom"]:not(.in-view) { transform: translateY(40px); }
+.motion-ready [data-motion="pop"]:not(.in-view) { transform: translateY(24px) scale(0.82); }
+
+.motion-ready [data-motion="heading"] { clip-path: inset(-20% -6% -30% -6%); }
+.motion-ready [data-motion="heading"]:not(.in-view) {
+    transform: translateY(48px);
+    filter: blur(10px);
+    clip-path: inset(0 -6% 100% -6%);
+}
+
+.motion-ready [data-motion="clip"] { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
+.motion-ready [data-motion="clip"]:not(.in-view) {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1.06);
+    clip-path: inset(100% 0 0 0 round var(--radius-lg));
 }
 
-/* Absolutely-centred items keep their own transform while revealing. */
-.hero-word.reveal,
-.page-word.reveal {
-    transform: translate(-50%, 28px);
+.motion-ready [data-motion="flip"]:not(.in-view) {
+    transform: perspective(900px) translateY(70px) rotateX(28deg) scale(0.92);
+    transform-origin: 50% 100%;
 }
 
-.hero-word.reveal.is-visible,
-.page-word.reveal.is-visible {
-    transform: translate(-50%, 0);
+.motion-ready [data-motion="project"]:not(.in-view) {
+    transform: perspective(1400px) translateY(110px) rotateX(16deg);
+    transform-origin: 50% 0;
+}
+
+/* ---------- 4) 마우스 반응 ---------- */
+.spotlight {
+    position: relative;
+    isolation: isolate;
+}
+
+.spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(61 92 255 / 0.1), transparent 65%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    pointer-events: none;
+}
+
+.stack-tile.spotlight::after,
+.activity-card--feature.spotlight::after {
+    z-index: 0;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.22), transparent 65%);
+}
+
+.spotlight:hover::after { opacity: 1; }
+
+.project-visual {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 500ms var(--ease-expo);
 }
 
 /* =========================================================
@@ -2519,15 +2674,11 @@ html[lang="ko"] body {
         transition: none !important;
     }
 
-    .reveal,
-    .reveal.is-visible {
-        opacity: 1;
-        transform: none;
-    }
-
-    .hero-word.reveal,
-    .page-word.reveal {
-        transform: translateX(-50%);
+    [data-motion] {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        clip-path: none !important;
     }
 }
 
@@ -2535,7 +2686,7 @@ html[lang="ko"] body {
     .site-header, .site-footer, .menu-scrim, .language-switcher, .form-card, .page-word, .btn { display: none !important; }
     .page-hero { min-height: 0; padding: 0 0 24px; background: none; }
     .workspace { grid-template-columns: 1fr; padding: 0; }
-    .reveal { opacity: 1; transform: none; }
+    [data-motion] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
 }
 
 .page-hero--tall .h1 {
