@@ -7,42 +7,62 @@ const t = (message, values = {}) => {
         Object.hasOwn(values, key) ? String(values[key]) : match);
 };
 
+// ==============================
 // 1. 스크롤 등장 애니메이션 대상
+// ==============================
 // 아래 선택자에 해당하는 요소들은 화면에 들어올 때 reveal 애니메이션이 붙습니다.
 const revealSelectors = [
     ".hero-copy",
-    ".hero-card",
-    ".page-header",
-    ".section",
-    ".mini-card",
-    ".info-card",
-    ".certificate-card",
-    ".project-row",
-    ".profile-card",
-    ".form-panel",
-    ".paper-card",
-    ".archive-list",
+    ".hero-visual",
+    ".hero-stats",
+    ".page-hero .eyebrow",
+    ".page-hero .h1",
+    ".page-hero .body-lg",
+    ".page-hero .btn-row",
+    ".page-hero .pill-tabs",
+    ".statement-row",
+    ".bento > *",
+    ".section-head",
+    ".stack-tile",
+    ".recent-row",
+    ".growth-intro",
+    ".step-row",
+    ".portrait-card",
+    ".intro-copy",
+    ".trio .card",
+    ".strength-tile",
+    ".form-card",
+    ".archive-card",
+    ".activity-card",
+    ".awards-intro",
+    ".award-row",
+    ".project-card",
+    ".journey-step",
     ".journey-detail",
-    ".journey-list li",
-    ".phone-frame",
-    ".timeline li",
-    ".list-panel div"
+    ".how-card",
+    ".bio-form",
+    ".footer-cta",
+    ".footer-tiles a"
 ];
 
 // ==============================
-// 2. 메뉴 버튼 / 사이드바 기능
+// 2. 메뉴 버튼 / 상단 내비게이션
 // ==============================
-// JS로 메뉴 버튼과 어두운 배경(menuScrim)을 만들고, 클릭할 때 사이드바를 열고 닫습니다.
-const sidebar = document.querySelector(".sidebar");
+// 넓은 화면에서는 링크가 상단에 그대로 보이고,
+// 좁은 화면(1080px 이하)에서는 메뉴 버튼으로 링크 패널을 열고 닫습니다.
+const navLinks = document.querySelector(".nav-links");
+const navActions = document.querySelector(".nav-actions");
 
-if (sidebar) {
+if (navLinks && navActions) {
     const menuButton = document.createElement("button");
     const menuScrim = document.createElement("div");
+    const compactNav = window.matchMedia("(max-width: 1080px)");
 
     menuButton.className = "menu-toggle";
     menuButton.type = "button";
     menuButton.setAttribute("aria-label", t("Open menu"));
     menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-controls", navLinks.id);
     menuButton.innerHTML = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"></path>
@@ -50,17 +70,23 @@ if (sidebar) {
     `;
 
     menuScrim.className = "menu-scrim";
-
-    // prepend()는 body의 맨 앞에 요소를 넣는 함수입니다.
     document.body.prepend(menuScrim);
-    document.body.prepend(menuButton);
+    navActions.append(menuButton);
 
-    // body에 nav-open 클래스를 붙이면 CSS에서 사이드바가 보이게 됩니다.
+    // body에 nav-open 클래스를 붙이면 CSS에서 링크 패널이 보이게 됩니다.
+    // 좁은 화면에서 닫혀 있을 때만 링크를 inert로 만들어 키보드 포커스를 막습니다.
     const setMenuOpen = (isOpen) => {
+        const wasOpen = menuButton.getAttribute("aria-expanded") === "true";
+        navLinks.inert = compactNav.matches && !isOpen;
         document.body.classList.toggle("nav-open", isOpen);
         menuButton.setAttribute("aria-expanded", String(isOpen));
         menuButton.setAttribute("aria-label", t(isOpen ? "Close menu" : "Open menu"));
+        if (isOpen) navLinks.querySelector("a")?.focus({ preventScroll: true });
+        else if (wasOpen) menuButton.focus({ preventScroll: true });
     };
+
+    setMenuOpen(false);
+    compactNav.addEventListener("change", () => setMenuOpen(false));
 
     menuButton.addEventListener("click", () => {
         setMenuOpen(!document.body.classList.contains("nav-open"));
@@ -68,7 +94,7 @@ if (sidebar) {
 
     menuScrim.addEventListener("click", () => setMenuOpen(false));
 
-    sidebar.querySelectorAll("a").forEach((link) => {
+    navLinks.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => setMenuOpen(false));
     });
 
@@ -97,8 +123,18 @@ revealItems.forEach((item, index) => {
 const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+            const item = entry.target;
+            item.classList.add("is-visible");
+            observer.unobserve(item);
+            // 등장 애니메이션이 끝나면 reveal 클래스를 지워서
+            // 카드 자체의 hover 애니메이션(살짝 떠오르기 등)이 다시 동작하게 합니다.
+            const finish = (event) => {
+                if (event.target !== item || event.propertyName !== "opacity") return;
+                item.removeEventListener("transitionend", finish);
+                item.classList.remove("reveal", "is-visible");
+                item.style.removeProperty("--reveal-delay");
+            };
+            item.addEventListener("transitionend", finish);
         }
     });
 }, {
@@ -123,7 +159,7 @@ const showToast = (message, values) => {
 
     setTimeout(() => {
         toast.classList.remove("is-visible");
-        toast.addEventListener("transitionend", () => toast.remove(), { once: true });
+        setTimeout(() => toast.remove(), 250);
     }, 2400);
 };
 
@@ -134,10 +170,11 @@ const showToast = (message, values) => {
 const worksheetStorageKey = "hihCareerWorksheets";
 const worksheetFileDbName = "hihCareerFiles";
 const worksheetFileStoreName = "files";
-let currentCategory = "Learning Archive";
-let currentSemester = "2026 1학기";
+let currentCategory = "all";
+let currentSemester = "2026 2학기";
 
 const categoryLabels = {
+    all: "All",
     "Career Exploration": "진로 탐색",
     "Academic Interests": "관심사와 특기",
     "Learning Archive": "진로 시간 학습지"
@@ -151,17 +188,26 @@ const escapeHTML = (value = "") => String(value)
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
+// 디자인의 Button 컴포넌트(알약 라벨 + 동그란 화살표)를 링크로 만듭니다.
+// label은 이미 안전한 문자열(t()의 결과)이어야 합니다.
+const buttonHTML = (label, attributes, variant = "") => {
+    const arrow = ["btn--light", "btn--outline"].includes(variant) ? "icon-arrow-ink.svg" : "icon-arrow-white.svg";
+    return `<a class="btn ${variant}" ${attributes}><span class="btn-label">${label}</span><span class="btn-arrow" aria-hidden="true"><img src="assets/${arrow}" width="16" height="16" alt=""></span></a>`;
+};
+
 // ==============================
 // 6. 공통 모달 기능
 // ==============================
 // openModal(() => ({ title, subtitle, body })) 형태로 호출하면 팝업이 열립니다.
 // 함수를 전달하면 언어를 바꿀 때 내용만 다시 그릴 수 있습니다.
-const openModal = (getContent) => {
+const openModal = (getContent, onClose) => {
+    const opener = document.activeElement;
     const overlay = document.createElement("div");
     overlay.className = "modal-overlay";
     const render = () => {
         const { title, subtitle, body, actions = "" } = getContent();
         const safeTitle = escapeHTML(title);
+        const hadFocus = overlay.contains(document.activeElement);
         overlay.innerHTML = `
         <section class="modal-card" role="dialog" aria-modal="true" aria-label="${safeTitle}">
             <button class="modal-close" type="button" aria-label="${t("Close")}">×</button>
@@ -171,24 +217,36 @@ const openModal = (getContent) => {
             ${actions}
         </section>
     `;
+        if (hadFocus) overlay.querySelector(".modal-close").focus();
     };
     render();
     document.addEventListener("hih:languagechange", render);
 
     document.body.append(overlay);
     requestAnimationFrame(() => overlay.classList.add("is-visible"));
+    overlay.querySelector(".modal-close").focus({ preventScroll: true });
 
     const handleEscape = (event) => {
         if (event.key === "Escape") {
+            event.preventDefault();
             closeModal();
+        }
+        if (event.key === "Tab") {
+            const controls = [...overlay.querySelectorAll("button, a[href]")];
+            const boundary = event.shiftKey ? controls.at(0) : controls.at(-1);
+            if (document.activeElement === boundary || !overlay.contains(document.activeElement)) {
+                event.preventDefault();
+                (event.shiftKey ? controls.at(-1) : controls.at(0)).focus();
+            }
         }
     };
 
     const closeModal = () => {
-        overlay.classList.remove("is-visible");
         document.removeEventListener("keydown", handleEscape);
         document.removeEventListener("hih:languagechange", render);
-        overlay.addEventListener("transitionend", () => overlay.remove(), { once: true });
+        overlay.remove();
+        onClose?.();
+        opener?.focus({ preventScroll: true });
     };
 
     overlay.addEventListener("click", (event) => {
@@ -206,7 +264,8 @@ const openModal = (getContent) => {
 // localStorage는 브라우저 안에 데이터를 저장합니다. 새로고침해도 남습니다.
 const getStoredWorksheets = () => {
     try {
-        return JSON.parse(localStorage.getItem(worksheetStorageKey)) || [];
+        const stored = JSON.parse(localStorage.getItem(worksheetStorageKey));
+        return Array.isArray(stored) ? stored.filter((item) => item && typeof item === "object") : [];
     } catch {
         return [];
     }
@@ -216,11 +275,42 @@ const saveStoredWorksheets = (worksheets) => {
     localStorage.setItem(worksheetStorageKey, JSON.stringify(worksheets));
 };
 
-// 카드 정보는 localStorage, 실제 파일은 IndexedDB에 저장됩니다.
-// 파일이 없어져도 카드 정보는 보존해서 자료 자체가 사라지지 않게 합니다.
+// localStorage에는 카드 정보, IndexedDB에는 실제 파일이 저장됩니다.
+// 그래서 파일이 필요한 카드인데 IndexedDB 파일이 사라졌다면 카드 정보도 같이 정리합니다.
 const getValidStoredWorksheets = async () => {
     const worksheets = getStoredWorksheets();
-    return worksheets;
+
+    if (!worksheets.some((worksheet) => worksheet.fileName)) {
+        return worksheets;
+    }
+
+    const checkedWorksheets = await Promise.all(worksheets.map(async (worksheet) => {
+        if (!worksheet.fileName || worksheet.fileData) {
+            return worksheet;
+        }
+
+        try {
+            const storedFile = await getWorksheetFile(worksheet.id);
+            return storedFile ? worksheet : null;
+        } catch {
+            // A failed read is different from a successfully checked missing file.
+            return worksheet;
+        }
+    }));
+
+    const validWorksheets = checkedWorksheets.filter(Boolean);
+
+    if (validWorksheets.length !== worksheets.length) {
+        const missing = new Set(worksheets.filter((_, index) => !checkedWorksheets[index]).map((worksheet) => worksheet.id));
+        try {
+            saveStoredWorksheets(getStoredWorksheets().filter((worksheet) => !missing.has(worksheet.id)));
+        } catch {
+            return validWorksheets;
+        }
+        showToast("Missing file cards were removed");
+    }
+
+    return validWorksheets;
 };
 
 // 각 학습지를 구분하기 위한 고유 ID를 만듭니다.
@@ -240,135 +330,44 @@ const openWorksheetFileDb = () => new Promise((resolve, reject) => {
         request.result.createObjectStore(worksheetFileStoreName);
     });
 
-    request.addEventListener("success", () => resolve(request.result));
+    request.addEventListener("success", () => {
+        const db = request.result;
+        db.addEventListener("versionchange", () => db.close());
+        resolve(db);
+    });
     request.addEventListener("error", () => reject(request.error));
 });
 
 const storeWorksheetFile = async (id, file) => {
     const db = await openWorksheetFileDb();
-
-    return new Promise((resolve, reject) => {
-        const transaction = db.transaction(worksheetFileStoreName, "readwrite");
-        const store = transaction.objectStore(worksheetFileStoreName);
-
-        store.put(file, id);
-        transaction.addEventListener("complete", resolve);
-        transaction.addEventListener("error", () => reject(transaction.error));
-    });
+    try {
+        await new Promise((resolve, reject) => {
+            const transaction = db.transaction(worksheetFileStoreName, "readwrite");
+            transaction.objectStore(worksheetFileStoreName).put(file, id);
+            transaction.addEventListener("complete", resolve);
+            transaction.addEventListener("abort", () => reject(transaction.error));
+        });
+    } finally {
+        db.close();
+    }
 };
 
 const getWorksheetFile = async (id) => {
     const db = await openWorksheetFileDb();
-
-    return new Promise((resolve, reject) => {
-        const transaction = db.transaction(worksheetFileStoreName, "readonly");
-        const store = transaction.objectStore(worksheetFileStoreName);
-        const request = store.get(id);
-
-        request.addEventListener("success", () => resolve(request.result));
-        request.addEventListener("error", () => reject(request.error));
-    });
-};
-
-const fileToDataUrl = (file) => new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.addEventListener("load", () => resolve(reader.result));
-    reader.addEventListener("error", () => reject(reader.error));
-    reader.readAsDataURL(file);
-});
-
-const dataUrlToBlob = async (dataUrl) => {
-    const response = await fetch(dataUrl);
-    return response.blob();
-};
-
-const exportArchive = async () => {
-    const worksheets = getStoredWorksheets();
-    const backupWorksheets = [];
-
-    for (const worksheet of worksheets) {
-        let fileData = "";
-        if (worksheet.fileName) {
-            const storedFile = await getWorksheetFile(worksheet.id);
-            if (storedFile) fileData = await fileToDataUrl(storedFile);
-        }
-        backupWorksheets.push({ ...worksheet, backupFileData: fileData });
+    try {
+        return await new Promise((resolve, reject) => {
+            const request = db.transaction(worksheetFileStoreName).objectStore(worksheetFileStoreName).get(id);
+            request.addEventListener("success", () => resolve(request.result));
+            request.addEventListener("error", () => reject(request.error));
+        });
+    } finally {
+        db.close();
     }
-
-    const backup = {
-        format: "hih-career-archive",
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        worksheets: backupWorksheets
-    };
-    const blob = new Blob([JSON.stringify(backup)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `hih-career-archive-${new Date().toISOString().slice(0, 10)}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
-    showToast("Archive backup downloaded");
-};
-
-const importArchive = async (file) => {
-    const backup = JSON.parse(await file.text());
-    if (backup.format !== "hih-career-archive" || !Array.isArray(backup.worksheets)) {
-        throw new Error("Invalid archive backup");
-    }
-
-    const worksheets = getStoredWorksheets();
-    for (const item of backup.worksheets) {
-        const worksheet = {
-            id: makeId(),
-            title: String(item.title || ""),
-            description: String(item.description || ""),
-            category: String(item.category || "Learning Archive"),
-            semester: String(item.semester || "2026 1학기"),
-            date: String(item.date || ""),
-            fileName: String(item.fileName || ""),
-            fileType: String(item.fileType || ""),
-            fileData: "",
-            fileLabel: String(item.fileLabel || "DOC")
-        };
-
-        if (item.backupFileData && worksheet.fileName) {
-            const restoredFile = await dataUrlToBlob(item.backupFileData);
-            await storeWorksheetFile(worksheet.id, restoredFile);
-        }
-        worksheets.push(worksheet);
-    }
-
-    saveStoredWorksheets(worksheets);
-    await renderStoredWorksheets();
-    showToast("Archive restored");
 };
 
 const worksheetGrid = document.querySelector(".worksheet-grid");
 const archiveList = document.querySelector(".archive-list");
 const archiveForm = document.querySelector(".archive-form");
-const archiveExportButton = document.querySelector("[data-archive-action='export']");
-const archiveImportInput = document.querySelector("[data-archive-import]");
-
-archiveExportButton?.addEventListener("click", async () => {
-    try {
-        await exportArchive();
-    } catch {
-        showToast("Could not export this archive");
-    }
-});
-
-archiveImportInput?.addEventListener("change", async () => {
-    const [file] = archiveImportInput.files || [];
-    if (!file) return;
-
-    try {
-        await importArchive(file);
-    } catch {
-        showToast("Could not restore this archive");
-    }
-    archiveImportInput.value = "";
-});
 
 // 현재 필터 결과가 비어 있으면 empty-state 문구를 보여줍니다.
 const updateWorksheetEmptyState = () => {
@@ -377,8 +376,10 @@ const updateWorksheetEmptyState = () => {
 
     if (emptyState) {
         emptyState.hidden = visibleCards > 0;
-        emptyState.textContent = visibleCards > 0
-            ? ""
+        const hasCards = Boolean(worksheetGrid?.querySelector(".paper-card"));
+        emptyState.querySelector(".empty-title").textContent = t(hasCards ? "Nothing here yet." : "No worksheets yet.");
+        emptyState.querySelector(".empty-text").textContent = !hasCards
+            ? t("Add your class handouts or worksheets using the form on the left.")
             : t("No worksheets in {semester} / {category}.", {
                 semester: t(currentSemester), category: t(categoryLabels[currentCategory] || currentCategory)
             });
@@ -429,7 +430,7 @@ const attachPaperCardBehavior = (card) => {
         const fileName = card.dataset.fileName;
         const fileData = card.dataset.fileData;
         let preview = "";
-        let fileUrl = fileData;
+        let fileUrl = /^data:(?:application\/pdf|image\/(?:png|jpeg|gif|webp|bmp));base64,[a-z0-9+/=]+$/i.test(fileData) ? fileData : "";
         let resolvedFileType = card.dataset.fileType;
 
         if (!fileUrl && fileName && id) {
@@ -455,8 +456,8 @@ const attachPaperCardBehavior = (card) => {
         const fileActions = () => fileUrl
             ? `
                 <div class="modal-actions">
-                    <a class="button" href="${fileUrl}" target="_blank" rel="noopener">${t("Open File")}</a>
-                    <a class="button primary" href="${fileUrl}" download="${escapeHTML(fileName)}">${t("Download File")}</a>
+                    ${buttonHTML(t("Open File"), `href="${fileUrl}" target="_blank" rel="noopener"`, "btn--outline")}
+                    ${buttonHTML(t("Download File"), `href="${fileUrl}" download="${escapeHTML(fileName)}"`, "btn--blue")}
                 </div>
             `
             : fileName
@@ -468,7 +469,9 @@ const attachPaperCardBehavior = (card) => {
             subtitle: t("Worksheet Preview"),
             body: `${desc || t("Career learning archive item")} · ${date || t("No date")}. ${fileName ? t("Attached file: {fileName}", { fileName }) : t("This worksheet is saved as a note without a file.")}`,
             actions: `${preview}${fileActions()}`
-        }));
+        }), () => {
+            if (fileUrl.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
+        });
     };
 
     card.addEventListener("click", openPaper);
@@ -484,7 +487,8 @@ const attachPaperCardBehavior = (card) => {
 const renderArchiveLinks = (worksheets = getStoredWorksheets()) => {
     if (!archiveList) return;
 
-    const semesters = [...new Set(["2026 1학기", ...worksheets.map((worksheet) => worksheet.semester)])]
+    const options = archiveForm?.elements.worksheetSemester.options || [];
+    const semesters = [...new Set([...Array.from(options, (option) => option.value), ...worksheets.map((worksheet) => worksheet.semester)])]
         .filter(Boolean);
 
     archiveList.innerHTML = "";
@@ -494,10 +498,15 @@ const renderArchiveLinks = (worksheets = getStoredWorksheets()) => {
         link.href = "#";
         link.textContent = t(semester);
         link.classList.toggle("active", semester === currentSemester);
+        if (semester === currentSemester) link.setAttribute("aria-current", "true");
         link.addEventListener("click", (event) => {
             event.preventDefault();
             currentSemester = semester;
-            renderArchiveLinks();
+            archiveList.querySelectorAll("a").forEach((item) => {
+                item.classList.toggle("active", item === link);
+                if (item === link) item.setAttribute("aria-current", "true");
+                else item.removeAttribute("aria-current");
+            });
             filterWorksheets();
             showToast("{semester} opened", { semester: t(semester) });
         });
@@ -508,7 +517,7 @@ const renderArchiveLinks = (worksheets = getStoredWorksheets()) => {
 // 현재 선택된 카테고리와 학기에 맞는 카드만 보여줍니다.
 const filterWorksheets = () => {
     document.querySelectorAll(".paper-card").forEach((card) => {
-        const matchesCategory = card.dataset.category === currentCategory;
+        const matchesCategory = currentCategory === "all" || card.dataset.category === currentCategory;
         const matchesSemester = card.dataset.semester === currentSemester;
         card.hidden = !(matchesCategory && matchesSemester);
     });
@@ -517,12 +526,13 @@ const filterWorksheets = () => {
 };
 
 // localStorage에 저장된 학습지들을 화면에 다시 렌더링합니다.
+let archiveRenderVersion = 0;
 const renderStoredWorksheets = async () => {
     if (!worksheetGrid) return;
-
-    worksheetGrid.querySelectorAll(".paper-card").forEach((card) => card.remove());
-
+    const version = ++archiveRenderVersion;
     const worksheets = await getValidStoredWorksheets();
+    if (version !== archiveRenderVersion) return;
+    worksheetGrid.querySelectorAll(".paper-card").forEach((card) => card.remove());
 
     renderArchiveLinks(worksheets);
 
@@ -539,47 +549,136 @@ const renderStoredWorksheets = async () => {
 // 8. Career Archive 카테고리 탭
 // ==============================
 // Career Exploration / Academic Interests / Learning Archive 버튼 필터 기능입니다.
-document.querySelectorAll(".dashboard-tabs span").forEach((tab) => {
-    tab.tabIndex = 0;
-    tab.setAttribute("role", "button");
-
-    const activateCategory = () => {
-        tab.parentElement.querySelectorAll("span").forEach((item) => item.classList.remove("active"));
-        tab.classList.add("active");
-        currentCategory = tab.dataset.category || tab.textContent.trim();
-        filterWorksheets();
-        showToast("{label} selected", { label: tab.textContent.trim() });
-    };
-
-    tab.addEventListener("click", activateCategory);
-    tab.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            activateCategory();
-        }
+const archiveCategoryButtons = document.querySelectorAll(".dashboard-tabs [data-category]");
+const updateSelectedButtons = (buttons, isSelected) => {
+    buttons.forEach((button) => {
+        const selected = isSelected(button);
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
     });
+};
+archiveCategoryButtons.forEach((tab) => {
+    tab.addEventListener("click", () => {
+        currentCategory = tab.dataset.category;
+        updateSelectedButtons(archiveCategoryButtons, (button) => button === tab);
+        if (currentCategory !== "all") archiveForm.elements.worksheetCategory.value = currentCategory;
+        filterWorksheets();
+    });
+});
+
+// 파일을 고르면 점선 박스 안에 파일 이름을 보여줍니다.
+const fileDropText = document.querySelector(".file-drop-text");
+const showChosenFile = () => {
+    if (!fileDropText || !archiveForm) return;
+    const file = archiveForm.elements.worksheetFile.files[0];
+    fileDropText.textContent = file ? file.name : t("Drop a file or browse");
+};
+archiveForm?.elements.worksheetFile.addEventListener("change", showChosenFile);
+document.addEventListener("hih:languagechange", showChosenFile);
+
+// ==============================
+// 8-1. 인쇄 / 자료실 내보내기 / 가져오기
+// ==============================
+document.querySelector('[data-action="print"]')?.addEventListener("click", () => window.print());
+
+const blobToDataUrl = (blob) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.addEventListener("load", () => resolve(reader.result));
+    reader.addEventListener("error", () => reject(reader.error));
+    reader.readAsDataURL(blob);
+});
+
+// 내보내기: 카드 정보와 IndexedDB에 있는 파일을 JSON 하나로 묶어 내려받습니다.
+document.querySelector('[data-action="export-archive"]')?.addEventListener("click", async () => {
+    const worksheets = await getValidStoredWorksheets();
+    if (!worksheets.length) {
+        showToast("There is nothing to export yet.");
+        return;
+    }
+    const items = await Promise.all(worksheets.map(async (worksheet) => {
+        if (!worksheet.fileName || worksheet.fileData) return worksheet;
+        try {
+            const file = await getWorksheetFile(worksheet.id);
+            return file ? { ...worksheet, fileData: await blobToDataUrl(file) } : worksheet;
+        } catch {
+            return worksheet;
+        }
+    }));
+    const blob = new Blob([JSON.stringify({ app: "HIH Career Archive", version: 1, items }, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `hih-career-archive-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast("Archive exported");
+});
+
+// 가져오기: 내보낸 JSON을 읽어 같은 ID가 없는 카드만 추가합니다.
+// 파일은 다시 IndexedDB에 넣고, localStorage에는 카드 정보만 저장합니다.
+const archiveImportInput = document.getElementById("archive-import");
+document.querySelector('[data-action="import-archive"]')?.addEventListener("click", () => archiveImportInput?.click());
+archiveImportInput?.addEventListener("change", async () => {
+    const file = archiveImportInput.files[0];
+    archiveImportInput.value = "";
+    if (!file) return;
+    try {
+        const parsed = JSON.parse(await file.text());
+        const incoming = Array.isArray(parsed?.items) ? parsed.items : [];
+        const existing = getStoredWorksheets();
+        const knownIds = new Set(existing.map((worksheet) => worksheet.id));
+        const added = [];
+        for (const item of incoming) {
+            if (!item || typeof item !== "object" || typeof item.title !== "string") continue;
+            const worksheet = {
+                id: knownIds.has(item.id) || typeof item.id !== "string" ? makeId() : item.id,
+                title: item.title,
+                description: String(item.description || ""),
+                category: categoryLabels[item.category] && item.category !== "all" ? item.category : "Learning Archive",
+                semester: String(item.semester || currentSemester),
+                date: String(item.date || ""),
+                fileName: String(item.fileName || ""),
+                fileType: String(item.fileType || ""),
+                fileData: "",
+                fileLabel: ["PDF", "IMG", "DOC"].includes(item.fileLabel) ? item.fileLabel : "DOC"
+            };
+            if (worksheet.fileName && /^data:[^;]+;base64,/.test(item.fileData || "")) {
+                const blob = await (await fetch(item.fileData)).blob();
+                await storeWorksheetFile(worksheet.id, blob);
+            } else {
+                worksheet.fileName = "";
+                worksheet.fileType = "";
+                worksheet.fileLabel = "DOC";
+            }
+            knownIds.add(worksheet.id);
+            added.push(worksheet);
+        }
+        saveStoredWorksheets([...existing, ...added]);
+        await renderStoredWorksheets();
+        showToast("{count} items imported", { count: added.length });
+    } catch {
+        showToast("Could not import this file");
+    }
 });
 
 // ==============================
 // 9. Skills & Activities 탭
 // ==============================
-// 현재는 선택 표시와 알림만 담당합니다. 나중에 실제 필터도 여기에 추가할 수 있습니다.
-document.querySelectorAll(".activity-tabs span").forEach((tab) => {
-    tab.tabIndex = 0;
-    tab.setAttribute("role", "button");
+const activityButtons = document.querySelectorAll(".activity-tabs button");
+activityButtons.forEach((tab) => {
+    tab.addEventListener("click", () => {
+        updateSelectedButtons(activityButtons, (button) => {
+            const selected = button === tab;
+            document.getElementById(button.getAttribute("aria-controls")).hidden = !selected;
+            return selected;
+        });
+    });
+});
 
-    const activateTab = () => {
-        tab.parentElement.querySelectorAll("span").forEach((item) => item.classList.remove("active"));
-        tab.classList.add("active");
-        showToast("{label} selected", { label: tab.textContent.trim() });
-    };
-
-    tab.addEventListener("click", activateTab);
-    tab.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            activateTab();
-        }
+// "View certificates" 버튼은 Certificates 탭을 열고 위로 스크롤합니다.
+document.querySelectorAll("[data-show-tab]").forEach((link) => {
+    link.addEventListener("click", () => {
+        document.querySelector(`.activity-tabs [aria-controls="${link.dataset.showTab}"]`)?.click();
     });
 });
 
@@ -619,9 +718,6 @@ if (archiveForm && worksheetGrid) {
         if (file && file.size > 0) {
             try {
                 await storeWorksheetFile(worksheet.id, file);
-                if (!(await getWorksheetFile(worksheet.id))) {
-                    throw new Error("File verification failed");
-                }
             } catch {
                 showToast("Could not save this file in the browser");
                 return;
@@ -640,12 +736,13 @@ if (archiveForm && worksheetGrid) {
         currentCategory = worksheet.category;
         currentSemester = worksheet.semester;
 
-        document.querySelectorAll(".dashboard-tabs span").forEach((tab) => {
-            tab.classList.toggle("active", (tab.dataset.category || tab.textContent.trim()) === currentCategory);
-        });
+        updateSelectedButtons(archiveCategoryButtons, (tab) => tab.dataset.category === currentCategory);
 
         await renderStoredWorksheets();
         archiveForm.reset();
+        showChosenFile();
+        archiveForm.elements.worksheetCategory.value = currentCategory;
+        archiveForm.elements.worksheetSemester.value = currentSemester;
         showToast("Worksheet added to Career Archive");
     });
 }
@@ -662,135 +759,110 @@ window.addEventListener("focus", () => {
 // 11. Projects 카드 모달
 // ==============================
 // 프로젝트 카드를 누르면 제목, 설명, 태그를 모아서 상세 모달로 보여줍니다.
-document.querySelectorAll(".project-row").forEach((project) => {
-    project.tabIndex = 0;
-    project.setAttribute("role", "button");
-
+const projectCards = document.querySelectorAll(".project-card");
+const projectFilters = document.querySelectorAll("[data-project-filter]");
+projectFilters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+        const category = filter.dataset.projectFilter;
+        updateSelectedButtons(projectFilters, (button) => button === filter);
+        projectCards.forEach((project) => {
+            project.hidden = category !== "all" && project.dataset.projectCategory !== category;
+        });
+    });
+});
+projectCards.forEach((project) => {
     const openProject = () => {
         openModal(() => {
-            const title = project.querySelector("h3")?.textContent.trim() || t("Project");
-            const description = project.querySelector("p")?.textContent.trim() || t("Project detail");
-            const tags = [...project.querySelectorAll(".project-tags span")]
-                .map((tag) => tag.textContent.trim()).join(" · ");
+            const title = project.querySelector(".project-title")?.textContent.trim() || t("Project");
+            const description = project.querySelector(".project-desc")?.textContent.trim() || t("Project detail");
+            const tags = project.querySelector(".stack-pill")?.textContent.trim() || "";
+            const image = project.querySelector(".browser-shot")?.getAttribute("src") || "";
             return {
                 title,
                 subtitle: t("Project Detail"),
                 body: t("{description} Tags: {tags}.", { description, tags }),
-                actions: `<a class="button primary" href="hih-growth jour.html?lang=${window.HIHLanguage?.language || "en"}">${t("View Growth")}</a>`
+                actions: `<img class="modal-project-image" src="${escapeHTML(image)}" alt="${escapeHTML(title)}">
+                    <div class="modal-actions">${buttonHTML(t("View Growth"), `href="hih-growth%20jour.html?lang=${window.HIHLanguage?.language || "en"}"`)}</div>`
             };
         });
     };
 
+    // 카드 어디를 눌러도 열리고, 키보드는 "Explore Project" 버튼으로 엽니다.
     project.addEventListener("click", openProject);
-    project.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            openProject();
-        }
-    });
-});
-
-document.querySelectorAll(".project-thumb[data-project-image]").forEach((thumb) => {
-    const image = new Image();
-    const source = thumb.dataset.projectImage;
-    image.addEventListener("load", () => {
-        thumb.style.backgroundImage = `url("${source}")`;
-        thumb.classList.add("has-image");
-    });
-    image.src = source;
-});
-
-// 프로젝트 카테고리 탭은 각 행의 data-project-category와 연결됩니다.
-const projectFilters = document.querySelectorAll("[data-project-filter]");
-const projectRows = document.querySelectorAll(".project-row[data-project-category]");
-projectFilters.forEach((filter) => {
-    filter.addEventListener("click", () => {
-        const category = filter.dataset.projectFilter;
-        projectFilters.forEach((button) => {
-            const selected = button === filter;
-            button.classList.toggle("active", selected);
-            button.setAttribute("aria-pressed", String(selected));
-        });
-        projectRows.forEach((project) => {
-            project.hidden = project.dataset.projectCategory !== category;
-        });
-    });
 });
 
 // ==============================
 // 12. Growth Journey 데이터
 // ==============================
-// 타임라인 날짜를 클릭했을 때 오른쪽 상세 카드에 들어갈 내용입니다.
+// 타임라인 카드를 눌렀을 때 오른쪽 "Selected Moment" 카드에 들어갈 내용입니다.
+// 문구는 hih-language.js 사전에서 한국어/영어로 바뀝니다.
 const journeyDetails = {
     "2026.03": {
-        title: "2026.03 Career exploration started - returning to programming",
-        activity: "I started organizing my interests and goals through career worksheets.",
+        title: "Career exploration started",
+        activity: "Career worksheets helped me start organizing my interests and goals.",
         lesson: "Writing down vague interests makes it easier to choose the next step."
     },
     "2026.04": {
-        title: "2026.04 Interest in web development",
+        title: "Started learning web development",
         activity: "I focused more on building interfaces with HTML, CSS, and JavaScript.",
         lesson: "Design and coding work together to create one user experience."
     },
     "2026.05": {
-        title: "2026.05 React learning began - frontend development",
+        title: "Started learning React",
         activity: "I studied how to break interfaces into components and manage state.",
         lesson: "Breaking a large interface into smaller parts makes it easier to build."
     },
     "2026.06": {
-        title: "2026.06 First project experience - Seoul Donghaeng Plaza kiosk",
+        title: "First project experience",
         activity: "I explored UI structure and user flows while building the Seoul Donghaeng Plaza kiosk project.",
         lesson: "A project needs a structure that real people can use easily, as well as a good-looking interface."
     },
     "2026.07": {
-        title: "2026.07 First hackathon - 2026 Chuncheon Data Utilization Hackathon",
-        activity: "I joined the Chuncheon Data Utilization Hackathon and turned an idea into a service with my team under a tight deadline.",
-        lesson: "I learned that role sharing, quick decisions, and the ability to finish and present matter as much as a good idea."
+        title: "First hackathon",
+        activity: "I took part in the 2026 Chuncheon Data Hackathon and received the Encouragement Award.",
+        lesson: "Working with real data under a time limit taught me to plan, split the work, and finish."
     },
     "2026.08": {
-        title: "2026.08 CPU-GPU research",
-        activity: "I compared CPU and GPU roles, parallel processing, and system architecture to understand how computers handle work.",
-        lesson: "I learned that understanding internal principles and structures leads to more precise use of technology."
+        title: "CPU–GPU research",
+        activity: "I researched how CPUs and GPUs are built and why they handle work differently.",
+        lesson: "Understanding the hardware helps explain why some programs run faster than others."
     },
     "2026.09": {
-        title: "2026.09 Building an AI agent",
-        activity: "AI agent가 정보를 이해하고 도구를 사용하며 작업을 이어가는 과정을 설계하고 작은 프로토타입으로 실험했습니다.",
-        lesson: "AI를 잘 활용하려면 질문을 만드는 능력뿐 아니라 목표, context, 검증 과정을 함께 설계해야 한다는 점을 배웠습니다."
+        title: "Building an AI agent",
+        activity: "I designed and tested a small AI agent that can understand a goal, use tools, and continue a task.",
+        lesson: "Building with AI requires more than prompts: the goal, context, and verification process all need to be designed."
     }
 };
 
 // ==============================
 // 13. Growth Journey 클릭 기능
 // ==============================
-// 왼쪽 월별 항목을 누르면 오른쪽 상세 내용이 해당 월의 내용으로 바뀝니다.
-document.querySelectorAll(".journey-list li").forEach((item) => {
-    item.tabIndex = 0;
-    item.setAttribute("role", "button");
+// 왼쪽 월별 카드를 누르면 오른쪽 상세 내용이 해당 월의 내용으로 바뀝니다.
+const journeySteps = document.querySelectorAll(".journey-step");
+journeySteps.forEach((step) => {
+    const card = step.querySelector(".journey-card");
 
     const updateJourney = (notify = true) => {
-        const date = item.querySelector("time")?.textContent.trim();
+        const date = card.querySelector("time")?.textContent.trim();
         const detail = journeyDetails[date];
         const panel = document.querySelector(".journey-detail");
 
         if (!detail || !panel) return;
 
-        document.querySelectorAll(".journey-list li").forEach((li) => li.classList.remove("current"));
-        item.classList.add("current");
-        panel.querySelector("h2").textContent = t(detail.title);
+        journeySteps.forEach((entry) => {
+            entry.classList.toggle("current", entry === step);
+            entry.querySelector(".journey-card").setAttribute("aria-pressed", String(entry === step));
+        });
+        panel.querySelector(".journey-date").textContent = date;
+        panel.querySelector(".journey-title").textContent = t(detail.title);
         panel.querySelector(".journey-activity").textContent = t(detail.activity);
         panel.querySelector(".journey-lesson").textContent = t(detail.lesson);
         if (notify) showToast("{date} journey selected", { date });
     };
 
-    item.addEventListener("click", updateJourney);
-    item.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            updateJourney();
-        }
-    });
+    card.addEventListener("click", () => updateJourney());
     document.addEventListener("hih:languagechange", () => {
-        if (item.classList.contains("current")) updateJourney(false);
+        if (step.classList.contains("current")) updateJourney(false);
     });
 });
 
@@ -809,7 +881,7 @@ document.addEventListener("hih:languagechange", () => {
 // 14. Bio-site 요청 폼
 // ==============================
 // Bio-site 제작 요청 정보를 브라우저 localStorage에 저장합니다.
-const bioForm = document.querySelector(".form-panel form");
+const bioForm = document.querySelector(".bio-form");
 
 if (bioForm) {
     bioForm.addEventListener("submit", (event) => {
@@ -829,7 +901,12 @@ if (bioForm) {
             return;
         }
 
-        localStorage.setItem("hihBioSiteRequest", JSON.stringify(request));
+        try {
+            localStorage.setItem("hihBioSiteRequest", JSON.stringify(request));
+        } catch {
+            showToast("Could not save the request in this browser.");
+            return;
+        }
         showToast("Bio-site request saved in this browser");
         bioForm.reset();
     });

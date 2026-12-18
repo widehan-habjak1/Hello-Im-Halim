@@ -5,6 +5,13 @@ Open [hih.html](hih.html) to view the site. The HTML, CSS, JavaScript, and image
 
 Migrated from the `HIH` folder in [halim-webs](https://github.com/widehan-habjak1/halim-webs), with its commit history preserved.
 
+## Figma UI redesign
+
+- Rebuilt every page (Home, About, Career, Skills, Projects, Growth, Bio Site) on the HIH UI Figma design: Inter type, soft blue palette, rounded cards, pill buttons with arrow icons, and large decorative page words.
+- Kept the scroll-reveal, hover, modal, toast, and menu animations, and added floating hero tags; motion is reduced when the visitor's device asks for it.
+- Korean translations cover all the new text, and Korean lines break between words.
+- New icons and the hero cutout photo are in `assets/`.
+
 ## HIH 3.4 update
 
 - Added a bilingual Korean and English hero description with stable translation keys.

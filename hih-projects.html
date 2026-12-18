@@ -4,109 +4,144 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HIH | Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="hih_design.css">
 </head>
 <body>
-    <div class="site-shell">
-        <aside class="sidebar">
-            <a class="brand" href="hih.html" aria-label="HIH Home">
-                <img src="HIH-mark.png" alt="">
-                <span>H</span>
-            </a>
-            <nav class="side-nav" aria-label="Main navigation">
-                <a href="hih.html"><span>01.</span> Home</a>
-                <a href="hih-about.html"><span>02.</span> About Me</a>
-                <a href="hih-career_exp.html"><span>03.</span> Career Learning</a>
-                <a href="hih-exp.html"><span>04.</span> Skills &amp; Activities</a>
-                <a class="active" href="hih-projects.html"><span>05.</span> Projects</a>
-                <a href="hih-growth jour.html"><span>06.</span> Growth Journey</a>
-                <a href="hih-site_maker.html"><span>07.</span> Bio Site</a>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <div class="nav-left">
+                <a class="brand" href="hih.html" aria-label="HIH Home">
+                    <span class="brand-mark"><img src="HIH-persona-blue.png" alt="" width="500" height="500"></span>
+                    <span translate="no">Halim</span>
+                </a>
+                <div class="nav-links" id="site-navigation">
+                    <a href="hih.html">Home</a>
+                    <a href="hih-about.html">About</a>
+                    <a href="hih-career_exp.html">Career</a>
+                    <a href="hih-exp.html">Skills</a>
+                    <a href="hih-projects.html" aria-current="page">Projects</a>
+                    <a href="hih-growth jour.html">Growth</a>
+                    <a href="hih-site_maker.html">Bio Site</a>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a class="btn" href="mailto:mhalimawwah@gmail.com"><span class="btn-label">Get In Touch</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero page-hero--tall">
+            <p class="page-word" aria-hidden="true" translate="no">WORKS</p>
+            <p class="eyebrow">My Portfolio</p>
+            <h1 class="h1">Projects That Delivered Real Impact</h1>
+            <div class="pill-tabs project-filters" role="group" aria-label="Projects">
+                <button type="button" class="active" data-project-filter="all" aria-pressed="true">All Projects</button>
+                <button type="button" data-project-filter="research" aria-pressed="false">Researches</button>
+                <button type="button" data-project-filter="school" aria-pressed="false">School Projects</button>
+                <button type="button" data-project-filter="personal" aria-pressed="false">My Projects</button>
+            </div>
+        </section>
+
+        <section class="section project-list" aria-label="Projects">
+            <article class="project-card" id="kiosk" data-project-category="school">
+                <div class="project-copy">
+                    <h2 class="h2 project-title">서울동행플라자 키오스크</h2>
+                    <div class="project-bottom">
+                        <p class="project-desc">Accessible kiosk interface project designed for a school project experience.</p>
+                        <div class="project-meta"><span class="stack-pill">React · Zustand · JavaScript</span><time>2026.06</time></div>
+                        <button class="btn" type="button" data-open-project><span class="btn-label">Explore Project</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></button>
+                    </div>
+                </div>
+                <div class="project-visual" aria-hidden="true">
+                    <div class="browser-mock">
+                        <img src="assets/browser-bar.svg" width="53" height="21" alt="">
+                        <img class="browser-shot" src="project-seoul-donghaeng-plaza.png" alt="" loading="lazy">
+                    </div>
+                    <span class="project-num">01</span>
+                </div>
+            </article>
+            <article class="project-card" data-project-category="personal">
+                <div class="project-copy">
+                    <h2 class="h2 project-title">Narae Travel</h2>
+                    <div class="project-bottom">
+                        <p class="project-desc">Travel web page project for Korean tourism packages and itinerary pages.</p>
+                        <div class="project-meta"><span class="stack-pill">HTML · CSS · Tourism</span><time>2026.04</time></div>
+                        <button class="btn" type="button" data-open-project><span class="btn-label">Explore Project</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></button>
+                    </div>
+                </div>
+                <div class="project-visual" aria-hidden="true">
+                    <div class="browser-mock">
+                        <img src="assets/browser-bar.svg" width="53" height="21" alt="">
+                        <img class="browser-shot" src="project-narae-travel.png" alt="" loading="lazy">
+                    </div>
+                    <span class="project-num">02</span>
+                </div>
+            </article>
+            <article class="project-card" data-project-category="personal">
+                <div class="project-copy">
+                    <h2 class="h2 project-title">Aminoenc</h2>
+                    <div class="project-bottom">
+                        <p class="project-desc">Chemistry educational site created through AI-assisted exploration — my first vibe-coded web.</p>
+                        <div class="project-meta"><span class="stack-pill">Education · Chemistry · AI Assisted</span><time>2026</time></div>
+                        <button class="btn" type="button" data-open-project><span class="btn-label">Explore Project</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></button>
+                    </div>
+                </div>
+                <div class="project-visual" aria-hidden="true">
+                    <div class="browser-mock">
+                        <img src="assets/browser-bar.svg" width="53" height="21" alt="">
+                        <img class="browser-shot" src="project-aminoenc.png" alt="" loading="lazy">
+                    </div>
+                    <span class="project-num">03</span>
+                </div>
+            </article>
+            <article class="project-card" data-project-category="research">
+                <div class="project-copy">
+                    <h2 class="h2 project-title">Muller Turtle</h2>
+                    <div class="project-bottom">
+                        <p class="project-desc">First Python project, as my research paper in middle school.</p>
+                        <div class="project-meta"><span class="stack-pill">Python · Web-Simulator</span><time>2025.11 – 2026.05</time></div>
+                        <button class="btn" type="button" data-open-project><span class="btn-label">Explore Project</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></button>
+                    </div>
+                </div>
+                <div class="project-visual" aria-hidden="true">
+                    <div class="browser-mock">
+                        <img src="assets/browser-bar.svg" width="53" height="21" alt="">
+                        <img class="browser-shot" src="project-muller-turtle.png" alt="" loading="lazy">
+                    </div>
+                    <span class="project-num">04</span>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-cta">
+                <h2 class="h1">Ready to build something great?</h2>
+                <a class="btn btn--light" href="mailto:mhalimawwah@gmail.com"><span class="btn-label">Email Me</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-ink.svg" width="16" height="16" alt=""></span></a>
+            </div>
+            <nav class="footer-tiles" aria-label="Footer navigation">
+                <a href="hih.html"><span aria-hidden="true">⌂</span><span>Home</span></a>
+                <a href="hih-about.html"><span aria-hidden="true">◎</span><span>About</span></a>
+                <a href="hih-projects.html"><span aria-hidden="true">▦</span><span>Portfolio</span></a>
+                <a href="hih-site_maker.html"><span aria-hidden="true">✎</span><span>Request</span></a>
             </nav>
-            <p class="sidebar-note">My Career digital portfolio<br>Seoul, Korea</p>
-        </aside>
-
-        <div class="page">
-            <header class="page-header">
-                <p class="eyebrow">05. Projects</p>
-                <h1>Project Lab</h1>
-                <p>Research, school projects, and personal web projects collected in one place.</p>
-            </header>
-
-            <main>
-                <section class="section project-showcase">
-                    <div class="dashboard-tabs">
-                        <button type="button" class="active" data-project-filter="research" aria-pressed="true">Researches</button>
-                        <button type="button" data-project-filter="school" aria-pressed="false">School Projects</button>
-                        <button type="button" data-project-filter="personal" aria-pressed="false">My Projects</button>
-                    </div>
-
-                    <div class="project-list">
-                        <article class="project-row" data-project-category="school">
-                            <div class="project-thumb" data-project-image="project-seoul-donghaeng-plaza.png" data-project-label="Seoul Donghaeng Plaza"></div>
-                            <div>
-                                <h3>서울동행플라자 키오스크</h3>
-                                <p>Accessible kiosk interface project designed for a school project experience.</p>
-                                <div class="project-tags">
-                                    <span>React</span>
-                                    <span>Zustand</span>
-                                    <span>JavaScript</span>
-                                    <span>2026.06</span>
-                                </div>
-                            </div>
-                            <span class="arrow">→</span>
-                        </article>
-                        <article class="project-row" data-project-category="personal">
-                            <div class="project-thumb" data-project-image="project-narae-travel.png" data-project-label="Narae Travel"></div>
-                            <div>
-                                <h3>Narae Travel</h3>
-                                <p>Travel web page project for Korean tourism packages and itinerary pages.</p>
-                                <div class="project-tags">
-                                    <span>HTML</span>
-                                    <span>CSS</span>
-                                    <span>Tourism</span>
-                                    <span>2026.04</span>
-                                </div>
-                            </div>
-                            <span class="arrow">→</span>
-                        </article>
-                        <article class="project-row" data-project-category="school">
-                            <div class="project-thumb" data-project-image="project-aminoenc.png" data-project-label="Aminoenc"></div>
-                            <div>
-                                <h3>Aminoenc</h3>
-                                <p>Chemistry educational site created through AI-assisted exploration.</p>
-                                <div class="project-tags">
-                                    <span>Education</span>
-                                    <span>Chemistry</span>
-                                    <span>First Vibe-Coded Web</span>
-                                    <span>AI Assisted</span>
-                                </div>
-                            </div>
-                            <span class="arrow">→</span>
-                        </article>
-                        <article class="project-row" data-project-category="research">
-                            <div class="project-thumb" data-project-image="project-muller-turtle.png" data-project-label="Muller Turtle"></div>
-                            <div>
-                                <h3>Muller Turtle </h3>
-                                <p>First python project, as my research paper in middle school.</p>
-                                <div class="project-tags">
-                                    <span>Python</span>
-                                    <span>Web-Simulator</span>
-                                    <span>2025.11</span>
-                                    <span>2026.05</span>
-                                </div>
-                            </div>
-                            <span class="arrow">→</span>
-                        </article>
-                    </div>
-                </section>
-            </main>
-
-            <footer>
-                <p>HIH 3.4</p>
-                <p><a href="mailto:mhalimawwah@gmail.com">mhalimawwah@gmail.com</a> / IG @hxl.608</p>
-            </footer>
+            <div class="footer-bottom">
+                <p>HIH 3.4 — Designed &amp; developed by Halim</p>
+                <div class="socials">
+                    <a href="mailto:mhalimawwah@gmail.com" aria-label="Email">@</a>
+                    <a href="https://www.instagram.com/hxl.608/" aria-label="Instagram">IG</a>
+                    <a href="https://github.com/widehan-habjak1" aria-label="GitHub">GH</a>
+                </div>
+                <p>mhalimawwah@gmail.com  /  IG @hxl.608</p>
+            </div>
         </div>
-    </div>
+    </footer>
+
     <script src="hih-language.js"></script>
     <script src="hih_howitworks.js"></script>
 </body>

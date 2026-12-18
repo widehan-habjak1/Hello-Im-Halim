@@ -1,103 +1,124 @@
 <!DOCTYPE html>
-    <html lang="en">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HIH | Growth Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="hih_design.css">
 </head>
 <body>
-    <div class="site-shell">
-        <aside class="sidebar">
-            <a class="brand" href="hih.html" aria-label="HIH Home">
-                <img src="HIH-mark.png" alt="">
-                <span>H</span>
-            </a>
-            <nav class="side-nav" aria-label="Main navigation">
-                <a href="hih.html"><span>01.</span> Home</a>
-                <a href="hih-about.html"><span>02.</span> About Me</a>
-                <a href="hih-career_exp.html"><span>03.</span> Career Learning</a>
-                <a href="hih-exp.html"><span>04.</span> Skills &amp; Activities</a>
-                <a href="hih-projects.html"><span>05.</span> Projects</a>
-                <a class="active" href="hih-growth jour.html"><span>06.</span> Growth Journey</a>
-                <a href="hih-site_maker.html"><span>07.</span> Bio Site</a>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <div class="nav-left">
+                <a class="brand" href="hih.html" aria-label="HIH Home">
+                    <span class="brand-mark"><img src="HIH-persona-blue.png" alt="" width="500" height="500"></span>
+                    <span translate="no">Halim</span>
+                </a>
+                <div class="nav-links" id="site-navigation">
+                    <a href="hih.html">Home</a>
+                    <a href="hih-about.html">About</a>
+                    <a href="hih-career_exp.html">Career</a>
+                    <a href="hih-exp.html">Skills</a>
+                    <a href="hih-projects.html">Projects</a>
+                    <a href="hih-growth jour.html" aria-current="page">Growth</a>
+                    <a href="hih-site_maker.html">Bio Site</a>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a class="btn" href="mailto:mhalimawwah@gmail.com"><span class="btn-label">Get In Touch</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <p class="page-word" aria-hidden="true" translate="no">GROWTH</p>
+            <p class="eyebrow">Timeline</p>
+            <h1 class="h1">Growth Journey</h1>
+            <p class="body-lg">From returning to programming to building an AI agent — month by month.</p>
+        </section>
+
+        <section class="section journey">
+            <ol class="journey-list" aria-label="Timeline">
+                <li class="journey-step">
+                    <span class="journey-rail" aria-hidden="true"></span>
+                    <button class="journey-card" type="button" aria-pressed="false"><time>2026.03</time><span class="journey-copy"><strong>진로 탐색 시작</strong><span>프로그래밍 복귀</span></span><span class="journey-index" aria-hidden="true">01</span></button>
+                </li>
+                <li class="journey-step">
+                    <span class="journey-rail" aria-hidden="true"></span>
+                    <button class="journey-card" type="button" aria-pressed="false"><time>2026.04</time><span class="journey-copy"><strong>웹 개발을 배우기 시작</strong><span>HTML · CSS · JS</span></span><span class="journey-index" aria-hidden="true">02</span></button>
+                </li>
+                <li class="journey-step">
+                    <span class="journey-rail" aria-hidden="true"></span>
+                    <button class="journey-card" type="button" aria-pressed="false"><time>2026.05</time><span class="journey-copy"><strong>React 배우기 시작</strong><span>프론트엔드</span></span><span class="journey-index" aria-hidden="true">03</span></button>
+                </li>
+                <li class="journey-step">
+                    <span class="journey-rail" aria-hidden="true"></span>
+                    <button class="journey-card" type="button" aria-pressed="false"><time>2026.06</time><span class="journey-copy"><strong>첫 프로젝트 경험</strong><span>서울동행플라자 키오스크</span></span><span class="journey-index" aria-hidden="true">04</span></button>
+                </li>
+                <li class="journey-step">
+                    <span class="journey-rail" aria-hidden="true"></span>
+                    <button class="journey-card" type="button" aria-pressed="false"><time>2026.07</time><span class="journey-copy"><strong>첫 해커톤 대회</strong><span>2026 춘천시 데이터활용 해커톤</span></span><span class="journey-index" aria-hidden="true">05</span></button>
+                </li>
+                <li class="journey-step">
+                    <span class="journey-rail" aria-hidden="true"></span>
+                    <button class="journey-card" type="button" aria-pressed="false"><time>2026.08</time><span class="journey-copy"><strong>CPU-GPU 연구</strong><span>Research</span></span><span class="journey-index" aria-hidden="true">06</span></button>
+                </li>
+                <li class="journey-step current">
+                    <span class="journey-rail" aria-hidden="true"></span>
+                    <button class="journey-card" type="button" aria-pressed="true"><time>2026.09</time><span class="journey-copy"><strong>AI 에이전트 구축</strong><span>Latest</span></span><span class="journey-index" aria-hidden="true">07</span></button>
+                </li>
+            </ol>
+
+            <article class="card journey-detail" aria-live="polite">
+                <div class="journey-detail-top">
+                    <p class="eyebrow">Selected Moment</p>
+                    <span class="tag">✦ AI-written summary</span>
+                </div>
+                <p class="journey-date">2026.09</p>
+                <h2 class="h2 journey-title">Building an AI agent</h2>
+                <div class="detail-block">
+                    <h3>Activities</h3>
+                    <p class="journey-activity">I designed and tested a small AI agent that can understand a goal, use tools, and continue a task.</p>
+                </div>
+                <div class="detail-block">
+                    <h3>Lessons learned</h3>
+                    <p class="journey-lesson">Building with AI requires more than prompts: the goal, context, and verification process all need to be designed.</p>
+                </div>
+                <div class="mobile-preview">
+                    <div><strong>Mobile Responsive Preview</strong><small>This page adapts to every screen size.</small></div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-cta">
+                <h2 class="h1">Ready to build something great?</h2>
+                <a class="btn btn--light" href="mailto:mhalimawwah@gmail.com"><span class="btn-label">Email Me</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-ink.svg" width="16" height="16" alt=""></span></a>
+            </div>
+            <nav class="footer-tiles" aria-label="Footer navigation">
+                <a href="hih.html"><span aria-hidden="true">⌂</span><span>Home</span></a>
+                <a href="hih-about.html"><span aria-hidden="true">◎</span><span>About</span></a>
+                <a href="hih-projects.html"><span aria-hidden="true">▦</span><span>Portfolio</span></a>
+                <a href="hih-site_maker.html"><span aria-hidden="true">✎</span><span>Request</span></a>
             </nav>
-            <p class="sidebar-note">My Career digital portfolio<br>Seoul, Korea</p>
-        </aside>
-
-        <div class="page">
-            <header class="page-header">
-                <p class="eyebrow">06. Growth Journey</p>
-                <h1>Growth Journey</h1>
-                <p data-i18n="growth.intro">월별 성장 과정을 돌아보고, 배운 점을 기록하는 공간입니다.</p>
-            </header>
-
-            <main>
-                <section class="section journey-layout">
-                    <ol class="journey-list">
-                        <li>
-                            <time>2026.03</time>
-                            <h3>진로 탐색 시작 - 프로그래밍 복귀</h3>
-                        </li>
-                        <li>
-                            <time>2026.04</time>
-                            <h3>웹 개발을 배우기 시작 - HTML CSS JS</h3>
-                        </li>
-                        <li>
-                            <time>2026.05</time>
-                            <h3>React 배우기 시작 - 프론트엔드</h3>
-                        </li>
-                        <li>
-                            <time>2026.06</time>
-                            <h3>첫 프로젝트 경험 - 서울동행플라자 키오스크</h3>
-                        </li>
-                        <li>
-                            <time>2026.07</time>
-                            <h3>첫 해커톤 대회 - 2026 춘천시 데이터활용 해커톤</h3>
-                        </li>
-                        <li>
-                            <time>2026.08</time>
-                            <h3>CPU-GPU 연구</h3>
-                        </li>
-                        <li class="current">
-                            <time>2026.09</time>
-                            <h3>AI 에이전트 구축</h3>
-                        </li>
-                    </ol>
-
-                    <article class="journey-detail">
-                        <p class="eyebrow">Selected Moment</p>
-                        <p class="eyebrow">AI-written summary</p>
-                        <h2>2026.09 Building an AI agent</h2>
-                        <div class="journey-visual" aria-hidden="true"></div>
-                        <h3>Activities</h3>
-                        <p class="journey-activity">I designed and tested a small AI agent that can understand a goal, use tools, and continue a task.</p>
-                        <h3>Lessons learned</h3>
-                        <p class="journey-lesson">Building with AI requires more than prompts: the goal, context, and verification process all need to be designed.</p>
-                    </article>
-                </section>
-
-                <section class="section">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">Mobile</p>
-                            <h2>Responsive Preview</h2>
-                        </div>
-                    </div>
-                    <div class="mobile-preview" aria-label="Mobile layout preview">
-                        <div class="phone-frame"><div></div></div>
-                        <div class="phone-frame"><div></div></div>
-                        <div class="phone-frame"><div></div></div>
-                    </div>
-                </section>
-            </main>
-
-            <footer>
-                <p>HIH 3.4</p>
-                <p><a href="mailto:mhalimawwah@gmail.com">mhalimawwah@gmail.com</a> / IG @hxl.608</p>
-            </footer>
+            <div class="footer-bottom">
+                <p>HIH 3.4 — Designed &amp; developed by Halim</p>
+                <div class="socials">
+                    <a href="mailto:mhalimawwah@gmail.com" aria-label="Email">@</a>
+                    <a href="https://www.instagram.com/hxl.608/" aria-label="Instagram">IG</a>
+                    <a href="https://github.com/widehan-habjak1" aria-label="GitHub">GH</a>
+                </div>
+                <p>mhalimawwah@gmail.com  /  IG @hxl.608</p>
+            </div>
         </div>
-    </div>
+    </footer>
+
     <script src="hih-language.js"></script>
     <script src="hih_howitworks.js"></script>
 </body>

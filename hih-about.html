@@ -4,116 +4,119 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HIH | About Me</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="hih_design.css">
 </head>
 <body>
-    <div class="site-shell">
-        <aside class="sidebar">
-            <a class="brand" href="hih.html" aria-label="HIH Home">
-                <img src="HIH-mark.png" alt="">
-                <span>HALIM</span>
-            </a>
-            <nav class="side-nav" aria-label="Main navigation">
-                <a href="hih.html"><span>01.</span> Home</a>
-                <a class="active" href="hih-about.html"><span>02.</span> About Me</a>
-                <a href="hih-career_exp.html"><span>03.</span> Career Learning</a>
-                <a href="hih-exp.html"><span>04.</span> Skills &amp; Activities</a>
-                <a href="hih-projects.html"><span>05.</span> Projects</a>
-                <a href="hih-growth jour.html"><span>06.</span> Growth Journey</a>
-                <a href="hih-site_maker.html"><span>07.</span> Bio Site</a>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <div class="nav-left">
+                <a class="brand" href="hih.html" aria-label="HIH Home">
+                    <span class="brand-mark"><img src="HIH-persona-blue.png" alt="" width="500" height="500"></span>
+                    <span translate="no">Halim</span>
+                </a>
+                <div class="nav-links" id="site-navigation">
+                    <a href="hih.html">Home</a>
+                    <a href="hih-about.html" aria-current="page">About</a>
+                    <a href="hih-career_exp.html">Career</a>
+                    <a href="hih-exp.html">Skills</a>
+                    <a href="hih-projects.html">Projects</a>
+                    <a href="hih-growth jour.html">Growth</a>
+                    <a href="hih-site_maker.html">Bio Site</a>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a class="btn" href="mailto:mhalimawwah@gmail.com"><span class="btn-label">Get In Touch</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <p class="page-word" aria-hidden="true" translate="no">ABOUT</p>
+            <p class="eyebrow">Introduce Me</p>
+            <h1 class="h1">About Me</h1>
+            <p class="body-lg">Curious, multilingual, persistent — and comfortable learning new tools.</p>
+        </section>
+
+        <section class="section intro-row" aria-labelledby="intro-title">
+            <div class="portrait-card"><img src="assets/photo-halim-cutout.png" alt="Portrait of Halim" width="498" height="760" loading="lazy"></div>
+            <article class="card intro-copy">
+                <p class="eyebrow">Introduce Me</p>
+                <h2 class="h2" id="intro-title">I? A city boy who grew up between two worlds, carrying my Indonesian roots while being shaped by life in Korea.</h2>
+                <p class="body-lg">Along the way, I’m exploring knowledge, technology, and creativity. Not just to learn, but to build things that can make a good impact for the world.</p>
+                <div class="intro-stats">
+                    <div class="stat stat--soft"><span>Languages</span><strong>3</strong></div>
+                    <div class="stat stat--soft"><span>Portfolio Works</span><strong>9+</strong></div>
+                    <div class="stat stat--soft"><span>Since</span><strong>2026</strong></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="section trio" aria-label="Traits, vision and interests">
+            <article class="card">
+                <h2 class="h3">Traits</h2>
+                <p>Curious, multilingual, persistent, and comfortable learning new tools. I like turning rough ideas into something people can actually use.</p>
+            </article>
+            <article class="card card--blue">
+                <h2 class="h3">Vision</h2>
+                <p>My goal is to enter a top university and build skills in computer science, AI, and meaningful technology for people.</p>
+            </article>
+            <article class="card">
+                <h2 class="h3">Interests</h2>
+                <ul class="tag-list">
+                    <li class="tag">#AI</li>
+                    <li class="tag">#History</li>
+                    <li class="tag">#UI/UX</li>
+                    <li class="tag">#Full-Stacks Wannabe</li>
+                    <li class="tag">#Computer Science</li>
+                    <li class="tag">#Algorithms</li>
+                    <li class="tag">#Systems</li>
+                    <li class="tag">#Dakwah</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="section strength-section" aria-labelledby="strength-title">
+            <div class="band strength-band">
+                <p class="eyebrow eyebrow--soft">Strength</p>
+                <h2 class="h2" id="strength-title">Personal Traits</h2>
+                <ol class="strength-grid">
+                    <li class="glass-tile glass-tile--lit strength-tile"><span class="h2" aria-hidden="true">01</span><div><h3 class="h3">Programming Languages</h3><p>Proficient in Python and web development fundamentals.</p></div></li>
+                    <li class="glass-tile strength-tile"><span class="h2" aria-hidden="true">02</span><div><h3 class="h3">Scientific Thinking</h3><p>Strong understanding of physics concepts and problem-solving patterns.</p></div></li>
+                    <li class="glass-tile strength-tile"><span class="h2" aria-hidden="true">03</span><div><h3 class="h3">Language Skills</h3><p>Fluent in Indonesian, English, and Korean.</p></div></li>
+                    <li class="glass-tile strength-tile"><span class="h2" aria-hidden="true">04</span><div><h3 class="h3">History Enthusiast</h3><p>Interested in history knowledge, especially Korean history.</p></div></li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-cta">
+                <h2 class="h1">Ready to build something great?</h2>
+                <a class="btn btn--light" href="mailto:mhalimawwah@gmail.com"><span class="btn-label">Email Me</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-ink.svg" width="16" height="16" alt=""></span></a>
+            </div>
+            <nav class="footer-tiles" aria-label="Footer navigation">
+                <a href="hih.html"><span aria-hidden="true">⌂</span><span>Home</span></a>
+                <a href="hih-about.html"><span aria-hidden="true">◎</span><span>About</span></a>
+                <a href="hih-projects.html"><span aria-hidden="true">▦</span><span>Portfolio</span></a>
+                <a href="hih-site_maker.html"><span aria-hidden="true">✎</span><span>Request</span></a>
             </nav>
-            <p class="sidebar-note">My Career digital portfolio<br>Seoul, Korea</p>
-        </aside>
-
-        <div class="page">
-            <header class="page-header">
-                <p class="eyebrow">02. About Me</p>
-                <h1>About Halim</h1>
-                <p>Introducing who I am, what I care about, and where I want to grow next.</p>
-            </header>
-
-            <main>
-                <section class="section profile-layout">
-                    <aside class="profile-card">
-                        <img src="HIH-mark.png" alt="HIH logo">
-                        <h3>HALIM</h3>
-                        <p>Software and AI learner<br>Seoul, Korea</p>
-                        <div class="profile-keywords" aria-label="Profile keywords">
-                            <span class="keyword keyword-featured" data-i18n="keyword.knowledge">📜 Knowledge Seeker</span>
-                            <span class="keyword keyword-featured" data-i18n="keyword.problemSolver">🧩 Master Problem-Solver</span>
-                            <span class="keyword" data-i18n="keyword.pathfinder">🧭 Pathfinder</span>
-                            <span class="keyword" data-i18n="keyword.thinker">🧠 Deep Thinker</span>
-                            <span class="keyword keyword-wide" data-i18n="keyword.developer">💻 Full-Vibe Stack UI/UX Developer</span>
-                            <span class="keyword" data-i18n="keyword.visionary">🔭 Visionary Planner</span>
-                            <span class="keyword" data-i18n="keyword.innovation">⚡ Innovation Vanguard</span>
-                            <span class="keyword" data-i18n="keyword.openMinded">🌐 Open-Minded Soul</span>
-                            <span class="keyword keyword-featured" data-i18n="keyword.connector">🔗 World Connector</span>
-                        </div>
-                    </aside>
-
-                    <div class="info-grid">
-                        <article class="info-card">
-                            <h2>Introduce Me</h2>
-                            <p data-i18n="about.bio">I? a city boy who grew up between two worlds, carrying my Indonesian roots while being shaped by life in Korea. Along the way, I’m exploring knowledge, technology, and creativity. Not just to learn, but to build things that can make a good impact for the world.</p>
-                        </article>
-                        <article class="info-card">
-                            <h2>Traits</h2>
-                            <p>Curious, multilingual, persistent, and comfortable learning new tools. I like turning rough ideas into something people can actually use.</p>
-                        </article>
-                        <article class="info-card">
-                            <h2>Vision</h2>
-                            <p>My goal is to enter a top university and build skills in computer science, AI, and meaningful technology for people.</p>
-                        </article>
-                        <article class="info-card">
-                            <h2>Interests</h2>
-                            <div class="tag-list">
-                                <span>#AI</span>
-                                <span>#History</span>
-                                <span>#UI/UX</span>
-                                <span>#Full-Stacks Wannabe</span>
-                                <span>#Computer Science</span>
-                                <span>#Algorithms</span>
-                                <span>#Systems</span>
-                                <span>#Dakwah</span>
-                            </div>
-                        </article>
-                    </div>
-                </section>
-
-                <section class="section">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">Strength</p>
-                            <h2>Personal Traits</h2>
-                        </div>
-                    </div>
-                    <div class="list-panel">
-                        <div>
-                            <h3>Programming Languages</h3>
-                            <p>Proficient in Python and web development fundamentals.</p>
-                        </div>
-                        <div>
-                            <h3>Scientific Thinking</h3>
-                            <p>Strong understanding of physics concepts and problem-solving patterns.</p>
-                        </div>
-                        <div>
-                            <h3>Language Skills</h3>
-                            <p>Fluent in Indonesian, English, and Korean.</p>
-                        </div>
-                        <div>
-                            <h3>History Enthusiast</h3>
-                            <p>Interested in history knowledge, especially Korean history.</p>
-                        </div>
-                    </div>
-                </section>
-            </main>
-
-            <footer>
-                <p>HIH 3.4</p>
-                <p><a href="mailto:mhalimawwah@gmail.com">mhalimawwah@gmail.com</a> / IG @hxl.608</p>
-            </footer>
+            <div class="footer-bottom">
+                <p>HIH 3.4 — Designed &amp; developed by Halim</p>
+                <div class="socials">
+                    <a href="mailto:mhalimawwah@gmail.com" aria-label="Email">@</a>
+                    <a href="https://www.instagram.com/hxl.608/" aria-label="Instagram">IG</a>
+                    <a href="https://github.com/widehan-habjak1" aria-label="GitHub">GH</a>
+                </div>
+                <p>mhalimawwah@gmail.com  /  IG @hxl.608</p>
+            </div>
         </div>
-    </div>
+    </footer>
+
     <script src="hih-language.js"></script>
     <script src="hih_howitworks.js"></script>
 </body>

@@ -4,107 +4,147 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HIH | Career Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="hih_design.css">
 </head>
 <body>
-    <div class="site-shell">
-        <aside class="sidebar">
-            <a class="brand" href="hih.html" aria-label="HIH Home">
-                <img src="HIH-mark.png" alt="">
-                <span>H</span>
-            </a>
-            <nav class="side-nav" aria-label="Main navigation">
-                <a href="hih.html"><span>01.</span> Home</a>
-                <a href="hih-about.html"><span>02.</span> About Me</a>
-                <a class="active" href="hih-career_exp.html"><span>03.</span> Career Learning</a>
-                <a href="hih-exp.html"><span>04.</span> Skills &amp; Activities</a>
-                <a href="hih-projects.html"><span>05.</span> Projects</a>
-                <a href="hih-growth jour.html"><span>06.</span> Growth Journey</a>
-                <a href="hih-site_maker.html"><span>07.</span> Bio Site</a>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <div class="nav-left">
+                <a class="brand" href="hih.html" aria-label="HIH Home">
+                    <span class="brand-mark"><img src="HIH-persona-blue.png" alt="" width="500" height="500"></span>
+                    <span translate="no">Halim</span>
+                </a>
+                <div class="nav-links" id="site-navigation">
+                    <a href="hih.html">Home</a>
+                    <a href="hih-about.html">About</a>
+                    <a href="hih-career_exp.html" aria-current="page">Career</a>
+                    <a href="hih-exp.html">Skills</a>
+                    <a href="hih-projects.html">Projects</a>
+                    <a href="hih-growth jour.html">Growth</a>
+                    <a href="hih-site_maker.html">Bio Site</a>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a class="btn" href="mailto:mhalimawwah@gmail.com"><span class="btn-label">Get In Touch</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <p class="page-word" aria-hidden="true" translate="no">진로</p>
+            <p class="eyebrow">관심사와 특기 · 진로 탐색</p>
+            <h1 class="h1">진로 시간 학습지</h1>
+            <p class="body-lg">Career-class worksheet archive — add handouts, sort by semester, and export anytime.</p>
+            <div class="btn-row">
+                <a class="btn" href="#worksheet-form"><span class="btn-label">Add worksheet</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></a>
+                <button class="btn btn--light" type="button" data-action="print"><span class="btn-label">Print</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-ink.svg" width="16" height="16" alt=""></span></button>
+            </div>
+        </section>
+
+        <section class="section workspace">
+            <form class="card form-card archive-form" id="worksheet-form" aria-label="Add career worksheet">
+                <h2 class="h3">학습지 추가</h2>
+                <p class="muted">Add a class handout or worksheet to your archive.</p>
+                <label class="field">
+                    Title
+                    <input type="text" name="worksheetTitle" placeholder="e.g. Finding my interests" required>
+                </label>
+                <label class="field">
+                    Description
+                    <textarea name="worksheetDescription" placeholder="What did you learn from this worksheet?" required></textarea>
+                </label>
+                <div class="field-row">
+                    <label class="field">
+                        Category
+                        <select name="worksheetCategory" required>
+                            <option value="Career Exploration">진로 탐색</option>
+                            <option value="Academic Interests">관심사와 특기</option>
+                            <option value="Learning Archive">진로 시간 학습지</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        Semester
+                        <select name="worksheetSemester" required>
+                            <option value="2026 1학기">2026 1학기</option>
+                            <option value="2026 2학기" selected>2026 2학기</option>
+                            <option value="2025 2학기">2025 2학기</option>
+                        </select>
+                    </label>
+                </div>
+                <label class="field">
+                    Date
+                    <input type="date" name="worksheetDate" required>
+                </label>
+                <div class="field">
+                    <span>File</span>
+                    <label class="file-drop">
+                        <span class="file-drop-text">Drop a file or browse</span>
+                        <input type="file" name="worksheetFile" accept=".pdf,image/*" aria-label="File">
+                    </label>
+                </div>
+                <button class="btn btn--blue" type="submit"><span class="btn-label">Add to Archive</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></button>
+            </form>
+
+            <section class="card archive-card" aria-labelledby="archive-title">
+                <div class="archive-toolbar">
+                    <h2 class="h3" id="archive-title">Archive</h2>
+                    <div class="btn-row">
+                        <button class="btn btn--outline" type="button" data-action="import-archive"><span class="btn-label">Import Archive</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-ink.svg" width="16" height="16" alt=""></span></button>
+                        <button class="btn" type="button" data-action="export-archive"><span class="btn-label">Export Archive</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></button>
+                        <input type="file" id="archive-import" accept="application/json,.json" hidden>
+                    </div>
+                </div>
+                <div class="soft-tabs dashboard-tabs">
+                    <button type="button" class="tag active" data-category="all" aria-pressed="true">All</button>
+                    <button type="button" class="tag" data-category="Career Exploration" aria-pressed="false">진로 탐색</button>
+                    <button type="button" class="tag" data-category="Academic Interests" aria-pressed="false">관심사와 특기</button>
+                    <button type="button" class="tag" data-category="Learning Archive" aria-pressed="false">진로 시간 학습지</button>
+                </div>
+                <div class="semester-filter">
+                    <span>Semester</span>
+                    <nav class="archive-list" aria-label="Semester archive">
+                        <a class="active" href="#">2026 2학기</a>
+                    </nav>
+                </div>
+                <div class="worksheet-grid">
+                    <div class="empty-state">
+                        <span class="empty-icon"><img src="assets/icon-file.svg" width="28" height="28" alt=""></span>
+                        <p class="h3 empty-title">No worksheets yet.</p>
+                        <p class="muted empty-text">Add your class handouts or worksheets using the form on the left.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-cta">
+                <h2 class="h1">Ready to build something great?</h2>
+                <a class="btn btn--light" href="mailto:mhalimawwah@gmail.com"><span class="btn-label">Email Me</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-ink.svg" width="16" height="16" alt=""></span></a>
+            </div>
+            <nav class="footer-tiles" aria-label="Footer navigation">
+                <a href="hih.html"><span aria-hidden="true">⌂</span><span>Home</span></a>
+                <a href="hih-about.html"><span aria-hidden="true">◎</span><span>About</span></a>
+                <a href="hih-projects.html"><span aria-hidden="true">▦</span><span>Portfolio</span></a>
+                <a href="hih-site_maker.html"><span aria-hidden="true">✎</span><span>Request</span></a>
             </nav>
-            <p class="sidebar-note">My Career digital portfolio<br>Seoul, Korea</p>
-        </aside>
-
-        <div class="page">
-            <header class="page-header">
-                <p class="eyebrow">03. Career Learning</p>
-                <h1>Career Class Archive</h1>
-                <p>A collection of career-class worksheets and exploration notes.</p>
-            </header>
-
-            <main>
-                <section class="section">
-                    <div class="dashboard-tabs">
-                        <span class="active" data-category="Learning Archive">진로 시간 학습지</span>
-                        <span data-category="Academic Interests">관심사와 특기</span>
-                        <span data-category="Career Exploration">진로 탐색</span>
-                    </div>
-
-                    <form class="archive-form" aria-label="Add career worksheet">
-                        <div>
-                            <p class="eyebrow">Add Print</p>
-                            <h2>학습지 추가</h2>
-                        </div>
-                        <label>
-                            Title
-                            <input type="text" name="worksheetTitle" placeholder="예: 진로 학습지 05" required>
-                        </label>
-                        <label>
-                            Description
-                            <input type="text" name="worksheetDescription" placeholder="예: 나의 관심 직업 정리" required>
-                        </label>
-                        <label>
-                            Category
-                            <select name="worksheetCategory" required>
-                                <option value="Career Exploration">진로 탐색</option>
-                                <option value="Academic Interests">Hobbies and skills</option>
-                                <option value="Learning Archive">진로 시간 학습지</option>
-                            </select>
-                        </label>
-                        <label>
-                            Semester
-                            <select name="worksheetSemester" required>
-                                <option value="2026 1학기">2026 1학기</option>
-                                <option value="2026 2학기">2026 2학기</option>
-                                <option value="2025 2학기">2025 2학기</option>
-                            </select>
-                        </label>
-                        <label>
-                            Date
-                            <input type="date" name="worksheetDate" required>
-                        </label>
-                        <label>
-                            File
-                            <input type="file" name="worksheetFile" accept=".pdf,image/*">
-                        </label>
-                        <button type="submit">Add to Archive</button>
-                        <div class="archive-tools">
-                            <button type="button" data-archive-action="export">Export Archive</button>
-                            <label class="archive-import">
-                                Import Archive
-                                <input type="file" data-archive-import accept="application/json,.json">
-                            </label>
-                        </div>
-                    </form>
-
-                    <div class="career-layout">
-                        <aside class="archive-list" aria-label="Semester archive">
-                            <a class="active" href="#">2026 1학기</a>
-                        </aside>
-
-                        <div class="worksheet-grid">
-                            <p class="empty-state">No worksheets yet. Add your class handouts or worksheets using the form above.</p>
-                        </div>
-                    </div>
-                </section>
-            </main>
-
-            <footer>
-                <p>HIH 3.4</p>
-                <p><a href="mailto:mhalimawwah@gmail.com">mhalimawwah@gmail.com</a> / IG @hxl.608</p>
-            </footer>
+            <div class="footer-bottom">
+                <p>HIH 3.4 — Designed &amp; developed by Halim</p>
+                <div class="socials">
+                    <a href="mailto:mhalimawwah@gmail.com" aria-label="Email">@</a>
+                    <a href="https://www.instagram.com/hxl.608/" aria-label="Instagram">IG</a>
+                    <a href="https://github.com/widehan-habjak1" aria-label="GitHub">GH</a>
+                </div>
+                <p>mhalimawwah@gmail.com  /  IG @hxl.608</p>
+            </div>
         </div>
-    </div>
+    </footer>
+
     <script src="hih-language.js"></script>
     <script src="hih_howitworks.js"></script>
 </body>

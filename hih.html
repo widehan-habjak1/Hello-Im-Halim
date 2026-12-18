@@ -4,243 +4,208 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hi, I'm Halim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="hih_design.css">
-    <link rel="shortcut icon" href="Halimlogo.png" type="image/png">
 </head>
 <body>
-    <div class="site-shell">
-        <aside class="sidebar">
-            <a class="brand" href="hih.html" aria-label="HIH Home">
-                <img src="HIH-mark.png" alt="">
-                <span>Halim</span>
-            </a>
-            <nav class="side-nav" aria-label="Main navigation">
-                <a class="active" href="hih.html"><span>01.</span> Home</a>
-                <a href="hih-about.html"><span>02.</span> About Me</a>
-                <a href="hih-career_exp.html"><span>03.</span> Career Learning</a>
-                <a href="hih-exp.html"><span>04.</span> Skills &amp; Activities</a>
-                <a href="hih-projects.html"><span>05.</span> Projects</a>
-                <a href="hih-growth jour.html"><span>06.</span> Growth Journey</a>
-                <a href="hih-site_maker.html"><span>07.</span> Bio Site</a>
-            </nav>
-            <p class="sidebar-note">My Career digital portfolio<br>🏫 Seoul, Korea</p>
-        </aside>
-
-        <div class="page">
-            <header class="hero">
-                <a class="hero-brand" href="hih.html" aria-label="HIH Home">
-                    <img src="HIH-mark.png" alt="" width="40" height="40">
-                    <span>HALIM</span>
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <div class="nav-left">
+                <a class="brand" href="hih.html" aria-label="HIH Home">
+                    <span class="brand-mark"><img src="HIH-persona-blue.png" alt="" width="500" height="500"></span>
+                    <span translate="no">Halim</span>
                 </a>
-                <nav class="top-nav" aria-label="Quick navigation">
+                <div class="nav-links" id="site-navigation">
+                    <a href="hih.html" aria-current="page">Home</a>
                     <a href="hih-about.html">About</a>
-                    <a href="hih-projects.html">Portfolio</a>
-                    <a href="hih-site_maker.html">Request</a>
-                    <a href="mailto:mhalimawwah@gmail.com">Email</a>
-                </nav>
-
-                <div class="hero-stage">
-                    <div class="hero-rail" aria-hidden="true">
-                        <span>Career digital portfolio</span>
-                        <span class="hero-rail-line"></span>
-                        <span>2026</span>
-                    </div>
-                    <div class="hero-copy">
-                        <h1 lang="en" translate="no"><span>Hi, I'm</span> <span>Halim.</span></h1>
-                        <p class="hero-tagline">UI/UX Programmer · History Enthusiast</p>
-                        <p class="hero-text" data-i18n="home.hero">A Korean-born Indonesian Muslim student building his life through programming, science, languages, and some cool projects.</p>
-                        <div class="hero-actions">
-                            <a href="hih-about.html">View Profile <span aria-hidden="true">&#8599;</span></a>
-                            <a href="hih-projects.html">See Work <span aria-hidden="true">&#8599;</span></a>
-                        </div>
-                    </div>
-
-                    <div class="hero-art">
-                        <img src="HIH-mark.png" alt="Halim's H monogram" width="500" height="500" fetchpriority="high">
-                    </div>
+                    <a href="hih-career_exp.html">Career</a>
+                    <a href="hih-exp.html">Skills</a>
+                    <a href="hih-projects.html">Projects</a>
+                    <a href="hih-growth jour.html">Growth</a>
+                    <a href="hih-site_maker.html">Bio Site</a>
                 </div>
-                <div class="hero-bottom">
-                    <a class="hero-scroll" href="#recent-activity">Scroll down <span aria-hidden="true">&#8595;</span></a>
-                    <span>Seoul, Korea</span>
+            </div>
+            <div class="nav-actions">
+                <a class="btn" href="mailto:mhalimawwah@gmail.com"><span class="btn-label">Get In Touch</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="home-hero" aria-labelledby="hero-title">
+            <p class="hero-word" aria-hidden="true" translate="no">HALIM</p>
+            <div class="hero-visual">
+                <div class="hero-visual-inner">
+                    <div class="hero-arch" aria-hidden="true"></div>
+                    <img class="hero-photo" src="assets/photo-halim-cutout.png" alt="Portrait of Halim" width="498" height="760" fetchpriority="high">
+                    <span class="tag-float tag-float--uiux">UI/UX Programmer</span>
+                    <span class="tag-float tag-float--history">History Enthusiast</span>
+                    <span class="tag-float tag-float--origin">Indonesia × Korea</span>
                 </div>
-            </header>
+            </div>
+            <div class="hero-fade" aria-hidden="true"></div>
 
-            <main>
-                <section class="section stacks-section" id="my-stacks">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">Tools I Use</p>
-                            <h2>My Stacks</h2>
-                        </div>
-                        <p class="section-note">Languages and tools I keep building with.</p>
-                    </div>
-                    <div class="stack-grid">
-                        <article class="stack-card stack-card-c">
-                            <div class="stack-mark"><img src="c%20logo.png" alt="C logo"></div>
-                            <div>
-                                <h3>C</h3>
-                                <p>Programming language</p>
-                            </div>
-                        </article>
-                        <article class="stack-card stack-card-html">
-                            <div class="stack-mark"><img src="HTML5%20logo.png" alt="HTML5 logo"></div>
-                            <div>
-                                <h3>HTML</h3>
-                                <p>Web structure</p>
-                            </div>
-                        </article>
-                        <article class="stack-card stack-card-css">
-                            <div class="stack-mark"><img src="css%20logo.png" alt="CSS logo"></div>
-                            <div>
-                                <h3>CSS</h3>
-                                <p>Visual systems</p>
-                            </div>
-                        </article>
-                        <article class="stack-card stack-card-js">
-                            <div class="stack-mark"><img src="JavaScript%20logo.png" alt="JavaScript logo"></div>
-                            <div>
-                                <h3>JavaScript</h3>
-                                <p>Interactive web</p>
-                            </div>
-                        </article>
-                        <article class="stack-card stack-card-python">
-                            <div class="stack-mark"><img src="python%20logo.png" alt="Python logo"></div>
-                            <div>
-                                <h3>Python</h3>
-                                <p>Logic and data</p>
-                            </div>
-                        </article>
-                        <article class="stack-card stack-card-react">
-                            <div class="stack-mark"><img src="react%20logo.png" alt="React logo"></div>
-                            <div>
-                                <h3>React</h3>
-                                <p>Frontend components</p>
-                            </div>
-                        </article>
-                    </div>
-                </section>
+            <div class="hero-copy">
+                <p class="eyebrow">Career digital portfolio · 2026</p>
+                <p class="hero-greeting">Hi, I'm Halim.</p>
+                <h1 class="hero-title" id="hero-title">UI/UX Programmer &amp; History Enthusiast</h1>
+                <p class="hero-text">A Korean-born Indonesian Muslim student building his life through programming, science, languages, and some cool projects.</p>
+                <div class="btn-row">
+                    <a class="btn" href="hih-about.html"><span class="btn-label">View Profile</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></a>
+                    <a class="btn btn--light" href="hih-projects.html"><span class="btn-label">See Work</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-ink.svg" width="16" height="16" alt=""></span></a>
+                </div>
+            </div>
 
-                <section class="section" id="recent-activity">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">Latest</p>
-                            <h2>My Recents</h2>
-                        </div>
-                    </div>
-                    <div class="activity-grid">
-                        <article class="mini-card">
-                            <span class="card-icon">01</span>
-                            <h3>Project</h3>
-                            <p>Rumaisa School Website</p>
-                            <time>2026.09</time>
-                        </article>
-                        <article class="mini-card">
-                            <span class="card-icon">02</span>
-                            <h3>Learning</h3>
-                            <p>Career learning archive update</p>
-                            <time>2026.08</time>
-                        </article>
-                        <article class="mini-card">
-                            <span class="card-icon">03</span>
-                            <h3>Certificate</h3>
-                            <p>AI-POT</p>
-                            <time>2026.11</time>
-                        </article>
-                    </div>
-                </section>
+            <div class="hero-stats">
+                <div class="stat"><span>Portfolio Works</span><strong>9+</strong></div>
+                <div class="stat"><span>Languages I speak</span><strong>3</strong></div>
+            </div>
 
-                <section class="section split">
-                    <div>
-                        <p class="eyebrow">Profile</p>
-                        <h2>About Halim</h2>
-                        <p class="large-copy" data-i18n="home.bio">
-                            할림은 한국과 인도네시아 사이에서 자라난 한 도시 소년. 한국에서 태어난 인도네시아 사람으로,
-                            뭔가 배우는 것을 좋아하고 그걸 응용하는 게 재밌는 특기를 가지고 있다. 나중에 세상에 선한 영향력을
-                            만드리라 다짐하고 현재 꿈과 비전을 향해 달려가고 있다.<br><br>
-                            기억하라, "사람들에게 가장 유익한 사람이 가장 좋은 사람이다."
-                        </p>
-                    </div>
-                    <div class="stats">
-                        <div>
-                            <strong>3</strong>
-                            <span>Languages</span>
-                        </div>
-                        <div>
-                            <strong>9+</strong>
-                            <span>Portfolio Works</span>
-                        </div>
-                        <div>
-                            <strong>2026</strong>
-                            <span>Career Growth</span>
-                        </div>
-                    </div>
-                </section>
+            <div class="hero-location">
+                <span>📍 Seoul, Korea</span>
+                <a href="#about">· <span>Scroll down</span> ↓</a>
+            </div>
+        </section>
 
-                <section class="section">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">Strength</p>
-                            <h2>Personal Traits</h2>
-                        </div>
-                    </div>
-                    <div class="list-panel">
-                        <div>
-                            <h3>Programming Languages</h3>
-                            <p>Python, HTML, CSS, JavaScript, and web development basics.</p>
-                        </div>
-                        <div>
-                            <h3>Scientific Thinking</h3>
-                            <p>Strong curiosity around physics concepts, algorithms, and systems.</p>
-                        </div>
-                        <div>
-                            <h3>Language Skills</h3>
-                            <p>Fluent in Indonesian, English, and Korean.</p>
-                        </div>
-                    </div>
-                </section>
+        <section class="section about-preview" id="about" aria-labelledby="about-statement">
+            <div class="statement-row">
+                <p class="eyebrow">About Halim</p>
+                <div class="statement">
+                    <h2 class="h2" id="about-statement">A city boy who grew up between two worlds — carrying Indonesian roots while being shaped by life in Korea.</h2>
+                    <a class="btn" href="hih-about.html"><span class="btn-label">View Profile</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></a>
+                </div>
+            </div>
 
-                <section class="section">
-                    <div class="section-heading">
-                        <div>
-                            <p class="eyebrow">Timeline</p>
-                            <h2>Growth Journey</h2>
-                        </div>
+            <div class="bento">
+                <div class="photo-card">
+                    <img src="assets/photo-halim-cutout.png" alt="" width="498" height="760" loading="lazy">
+                </div>
+                <div class="bento-middle">
+                    <div class="stat-row">
+                        <div class="stat"><span>Languages</span><strong>3</strong></div>
+                        <div class="stat"><span>Portfolio Works</span><strong>9+</strong></div>
+                        <div class="stat"><span>Career Growth</span><strong>2026</strong></div>
                     </div>
-                    <ol class="timeline">
-                        <li>
-                            <time>2026.03</time>
-                            <span>Career exploration started</span>
-                        </li>
-                        <li>
-                            <time>2026.04</time>
-                            <span>Web development interest became stronger</span>
-                        </li>
-                        <li>
-                            <time>2026.05</time>
-                            <span>React learning began</span>
-                        </li>
-                        <li>
-                            <time>2026.06</time>
-                            <span>First project experience - Seoul Donghaeng Plaza kiosk</span>
-                        </li>
-                        <li>
-                            <time>2026.07</time>
-                            <span>AI and computer science exploration</span>
-                        </li>
-                        <li>
-                            <time>2026.08</time>
-                            <span>Building a career portfolio</span>
-                        </li>
-                    </ol>
-                </section>
-            </main>
+                    <blockquote class="card quote-card" style="margin:0">
+                        <p class="quote-mark" aria-hidden="true">“</p>
+                        <p class="h3">The best of people are those who are most beneficial to people.</p>
+                        <p class="muted">Exploring knowledge, technology &amp; creativity — to build things with good impact.</p>
+                    </blockquote>
+                </div>
+                <div class="card strength-card">
+                    <h3 class="h3">Strength</h3>
+                    <p class="muted">Personal traits that drive how I build.</p>
+                    <ul class="tag-list">
+                        <li class="tag">Python</li>
+                        <li class="tag">HTML · CSS · JS</li>
+                        <li class="tag">Web dev</li>
+                        <li class="tag">Physics</li>
+                        <li class="tag">Algorithms</li>
+                        <li class="tag">Systems</li>
+                        <li class="tag">Indonesian</li>
+                        <li class="tag">English</li>
+                        <li class="tag">Korean</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-            <footer>
-                <p>HIH 3.4</p>
-                <p><a href="mailto:mhalimawwah@gmail.com">mhalimawwah@gmail.com</a> / IG @hxl.608</p>
-            </footer>
+        <section class="section stacks" aria-labelledby="stacks-title">
+            <div class="band stacks-band">
+                <div class="section-head">
+                    <p class="eyebrow eyebrow--inverse">Tools I Use</p>
+                    <h2 class="h2" id="stacks-title">My Stacks — languages &amp; tools I keep building with</h2>
+                </div>
+                <ul class="stack-grid">
+                    <li class="glass-tile glass-tile--lit stack-tile"><span class="badge">01</span><p class="h3" translate="no">C</p><p>Programming language</p></li>
+                    <li class="glass-tile stack-tile"><span class="badge">02</span><p class="h3" translate="no">HTML</p><p>Web structure</p></li>
+                    <li class="glass-tile stack-tile"><span class="badge">03</span><p class="h3" translate="no">CSS</p><p>Visual systems</p></li>
+                    <li class="glass-tile stack-tile"><span class="badge">04</span><p class="h3" translate="no">JavaScript</p><p>Interactive web</p></li>
+                    <li class="glass-tile stack-tile"><span class="badge">05</span><p class="h3" translate="no">Python</p><p>Logic and data</p></li>
+                    <li class="glass-tile glass-tile--lit stack-tile"><span class="badge">06</span><p class="h3" translate="no">React</p><p>Frontend components</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section recents" aria-labelledby="recents-title">
+            <div class="section-head">
+                <p class="eyebrow">Latest</p>
+                <h2 class="h2" id="recents-title">My Recents</h2>
+            </div>
+            <ol class="recent-list">
+                <li>
+                    <a class="recent-row" href="hih-projects.html">
+                        <span class="recent-num" aria-hidden="true">01</span>
+                        <span class="tag">Project</span>
+                        <span class="h3 recent-title">Rumaisa School Website</span>
+                        <time datetime="2026-09">2026.09</time>
+                        <span class="btn btn--icon" aria-hidden="true"><span class="btn-arrow"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="recent-row" href="hih-career_exp.html">
+                        <span class="recent-num" aria-hidden="true">02</span>
+                        <span class="tag">Learning</span>
+                        <span class="h3 recent-title">Career learning archive update</span>
+                        <time datetime="2026-08">2026.08</time>
+                        <span class="btn btn--icon" aria-hidden="true"><span class="btn-arrow"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="recent-row" href="hih-exp.html">
+                        <span class="recent-num" aria-hidden="true">03</span>
+                        <span class="tag">Certificate</span>
+                        <span class="h3 recent-title">AI-POT</span>
+                        <time datetime="2026-11">2026.11</time>
+                        <span class="btn btn--icon" aria-hidden="true"><span class="btn-arrow"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></span>
+                    </a>
+                </li>
+            </ol>
+        </section>
+
+        <section class="section growth-preview" aria-labelledby="growth-title">
+            <div class="growth-intro">
+                <p class="eyebrow eyebrow--inverse">Timeline</p>
+                <h2 class="h2" id="growth-title">Growth Journey — one step at a time</h2>
+                <a class="btn" href="hih-growth jour.html"><span class="btn-label">See full journey</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-white.svg" width="16" height="16" alt=""></span></a>
+            </div>
+            <ol class="step-list">
+                <li><a class="step-row" href="hih-growth jour.html"><time>2026.03</time><span>Career exploration started</span><b aria-hidden="true">+</b></a></li>
+                <li><a class="step-row" href="hih-growth jour.html"><time>2026.04</time><span>Web development interest became stronger</span><b aria-hidden="true">+</b></a></li>
+                <li><a class="step-row" href="hih-growth jour.html"><time>2026.05</time><span>React learning began</span><b aria-hidden="true">+</b></a></li>
+                <li><a class="step-row" href="hih-growth jour.html"><time>2026.06</time><span>First project — Seoul Donghaeng Plaza kiosk</span><b aria-hidden="true">+</b></a></li>
+                <li><a class="step-row" href="hih-growth jour.html"><time>2026.07</time><span>AI and computer science exploration</span><b aria-hidden="true">+</b></a></li>
+                <li><a class="step-row" href="hih-growth jour.html"><time>2026.08</time><span>Building a career portfolio</span><b aria-hidden="true">+</b></a></li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-cta">
+                <h2 class="h1">Ready to build something great?</h2>
+                <a class="btn btn--light" href="mailto:mhalimawwah@gmail.com"><span class="btn-label">Email Me</span><span class="btn-arrow" aria-hidden="true"><img src="assets/icon-arrow-ink.svg" width="16" height="16" alt=""></span></a>
+            </div>
+            <nav class="footer-tiles" aria-label="Footer navigation">
+                <a href="hih.html"><span aria-hidden="true">⌂</span><span>Home</span></a>
+                <a href="hih-about.html"><span aria-hidden="true">◎</span><span>About</span></a>
+                <a href="hih-projects.html"><span aria-hidden="true">▦</span><span>Portfolio</span></a>
+                <a href="hih-site_maker.html"><span aria-hidden="true">✎</span><span>Request</span></a>
+            </nav>
+            <div class="footer-bottom">
+                <p>HIH 3.4 — Designed &amp; developed by Halim</p>
+                <div class="socials">
+                    <a href="mailto:mhalimawwah@gmail.com" aria-label="Email">@</a>
+                    <a href="https://www.instagram.com/hxl.608/" aria-label="Instagram">IG</a>
+                    <a href="https://github.com/widehan-habjak1" aria-label="GitHub">GH</a>
+                </div>
+                <p>mhalimawwah@gmail.com  /  IG @hxl.608</p>
+            </div>
         </div>
-    </div>
+    </footer>
+
     <script src="hih-language.js"></script>
     <script src="hih_howitworks.js"></script>
 </body>
