@@ -290,6 +290,8 @@
         ["Korean History Proficiency Test", "한국사능력검정시험"],
         ["Chuncheon Data Hackathon", "춘천시 데이터활용 해커톤"],
         ["Encouragement Award", "장려상"],
+        ["National High School Club AISW Competition", "전국고등학교 동아리 AISW 경진대회"],
+        ["Award", "수상"],
         ["Sunrin Software Sharing Festival", "선린 소프트웨어 나눔 축제"],
         ["TAPIE club showcase", "TAPIE 동아리 전시"],
         ["ITQ Hangeul", "ITQ 한글"],
@@ -344,8 +346,6 @@
         ["Understanding the hardware helps explain why some programs run faster than others.", "하드웨어를 이해하면 어떤 프로그램이 왜 더 빠른지 설명할 수 있다는 것을 알게 되었습니다."],
         ["I designed and tested a small AI agent that can understand a goal, use tools, and continue a task.", "목표를 이해하고, 도구를 사용하고, 작업을 이어갈 수 있는 작은 AI 에이전트를 설계하고 시험했습니다."],
         ["Building with AI requires more than prompts: the goal, context, and verification process all need to be designed.", "AI로 무언가를 만들려면 프롬프트만으로는 부족합니다. 목표와 맥락, 검증 과정까지 모두 설계해야 합니다."],
-        ["Mobile Responsive Preview", "모바일 반응형 미리보기"],
-        ["This page adapts to every screen size.", "이 페이지는 모든 화면 크기에 맞춰집니다."],
         // 소개 사이트 제작
         ["Request form", "제작 요청서"],
         ["Enter your name", "이름을 입력해주세요"],

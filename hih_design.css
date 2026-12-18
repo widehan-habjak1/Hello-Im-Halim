@@ -1863,37 +1863,6 @@ html[lang="ko"] body {
     color: var(--text-muted);
 }
 
-.mobile-preview {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 20px;
-    border-radius: var(--radius-md);
-    background: linear-gradient(180deg, var(--brand-300), var(--brand-500));
-    color: var(--text-inverse);
-    font-weight: 500;
-}
-
-.mobile-preview::before {
-    content: "";
-    width: 44px;
-    height: 78px;
-    flex: none;
-    border-radius: 10px;
-    background: #fffffff2;
-}
-
-.mobile-preview strong {
-    display: block;
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.mobile-preview small {
-    font-size: 12px;
-    opacity: 0.8;
-}
-
 /* =========================================================
    07 Bio Site
    ========================================================= */
@@ -2655,4 +2624,10 @@ html[lang="ko"] body {
     width: 18px;
     height: 18px;
     fill: currentColor;
+}
+
+/* 진로 학습지(Career) 기능은 지금 공개하지 않습니다. 코드와 페이지는 그대로 두고 링크만 숨깁니다.
+   다시 보이게 하려면 이 규칙과 .vercelignore의 hih-career_exp.html 줄을 지우세요. */
+.feature-career {
+    display: none !important;
 }
