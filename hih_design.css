@@ -2648,3 +2648,11 @@ html[lang="ko"] body {
 .menu-toggle .ms {
     font-size: 22px;
 }
+
+/* Instagram·GitHub 로고는 Material Symbols에 없어서 Simple Icons(CC0)의 공식 로고 SVG를 씁니다. */
+.brand-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
