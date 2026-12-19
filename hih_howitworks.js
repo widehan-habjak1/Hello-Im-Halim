@@ -756,7 +756,7 @@ const journeyDetails = {
     },
     "2026.07": {
         title: "First hackathon",
-        activity: "I took part in the 2026 Chuncheon Data Hackathon and received the Encouragement Award, and earned the Computer Literacy Level 2 certificate.",
+        activity: "I took part in the 2026 Chuncheon Data Hackathon and received the Encouragement Award.",
         lesson: "Working with real data under a time limit taught me to plan, split the work, and finish."
     },
     "2026.08": {
@@ -776,7 +776,7 @@ const journeyDetails = {
     },
     "2026.11": {
         title: "AISW Encouragement Award",
-        activity: "I received the Encouragement Award at the National High School Club AISW Competition, earned the AI-POT certificate, and built Samkim Keepr, an app that checks voice changes during meals for people with swallowing difficulties.",
+        activity: "I received the Encouragement Award at the National High School Club AISW Competition and built Samkim Keepr, an app that checks voice changes during meals for people with swallowing difficulties.",
         lesson: "Technology feels most meaningful when it solves a real problem for someone."
     },
     "2026.12": {
