@@ -839,6 +839,15 @@ html[lang="ko"] body {
     line-height: 1.08;
     letter-spacing: -1.1px;
     color: var(--brand-300);
+    /* 번호와 라벨 칸 너비를 고정해서 제목이 모든 줄에서 같은 위치에 오게 합니다. */
+    min-width: 64px;
+}
+
+.recent-row > .tag {
+    flex-shrink: 0;
+    min-width: 92px;
+    justify-content: center;
+    text-align: center;
 }
 
 .recent-title {

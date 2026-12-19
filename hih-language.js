@@ -253,6 +253,7 @@
         ["Logic and data", "로직과 데이터"],
         ["Frontend components", "프론트엔드 컴포넌트"],
         ["My Recents", "나의 최근 활동"],
+        ["Last 6 Months", "최근 6개월"],
         ["Rumaisa School Website", "루마이사 학교 웹사이트"],
         ["Growth Journey — one step at a time", "성장 여정 — 한 걸음씩"],
         ["See full journey", "전체 여정 보기"],
