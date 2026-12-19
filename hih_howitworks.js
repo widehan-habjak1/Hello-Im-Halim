@@ -751,7 +751,7 @@ const journeyDetails = {
     },
     "2026.06": {
         title: "First project experience",
-        activity: "I explored UI structure and user flows while building the Seoul Donghaeng Plaza kiosk project, and earned the ITQ PowerPoint certificate.",
+        activity: "I explored UI structure and user flows while building the Seoul Donghaeng Plaza kiosk project.",
         lesson: "A project needs a structure that real people can use easily, as well as a good-looking interface."
     },
     "2026.07": {
