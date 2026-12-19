@@ -742,14 +742,6 @@ html[lang="ko"] body {
     padding: 60px 0;
 }
 
-.stacks-band {
-    padding: 80px 40px 60px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 48px;
-}
-
 .section-head {
     display: flex;
     flex-direction: column;
@@ -762,47 +754,74 @@ html[lang="ko"] body {
     max-width: 640px;
 }
 
-.stack-grid {
-    width: 100%;
+/* 스택: 카드 대신 목록. 언어마다 실제로 쓴 프로젝트를 옆에 적습니다. */
+.stacks-band {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    align-items: start;
+    gap: 64px;
+    padding: 72px 64px;
 }
 
-.stack-tile {
-    position: relative;
-    height: 200px;
-    padding: 28px;
+.stacks-intro {
+    position: sticky;
+    top: 120px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 6px;
+    gap: 14px;
 }
 
-.stack-tile:hover {
-    transform: translateY(-4px);
-    background: #ffffff24;
+.stacks-intro p {
+    color: #ffffffb3;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
-.stack-tile.glass-tile--lit:hover {
-    background: linear-gradient(180deg, var(--brand-300), var(--brand-500));
+.stack-list {
+    list-style: none;
 }
 
-.badge {
-    width: 44px;
-    height: 44px;
+.stack-row {
     display: grid;
-    place-items: center;
-    margin-bottom: auto;
-    border-radius: var(--radius-pill);
-    background: var(--surface-card);
-    color: var(--brand-700);
-    font-size: 12px;
-    font-weight: 500;
+    grid-template-columns: 76px 168px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid #ffffff26;
 }
 
-.stack-tile p:last-child {
-    opacity: 0.7;
+.stack-row:last-child {
+    border-bottom: 1px solid #ffffff26;
+}
+
+.stack-logos {
+    display: flex;
+}
+
+.stack-logos .stack-logo + .stack-logo {
+    margin-left: -12px;
+}
+
+.stack-name {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+}
+
+.stack-used {
+    color: #ffffffb3;
+    font-size: 15px;
+    line-height: 1.5;
+    list-style: none;
+}
+
+.stack-used li {
+    display: inline;
+}
+
+.stack-used li:not(:last-child)::after {
+    content: ", ";
 }
 
 /* Recents */
@@ -2294,7 +2313,6 @@ html[lang="ko"] body {
     pointer-events: none;
 }
 
-.stack-tile.spotlight::after,
 .activity-card--feature.spotlight::after {
     z-index: 0;
     background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.22), transparent 65%);
@@ -2515,6 +2533,9 @@ html[lang="ko"] body {
 }
 
 @media (max-width: 1080px) {
+    .stacks-band { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 64px 40px; }
+    .stacks-intro { position: static; }
+
     /* Nav collapses into a menu panel. */
     .menu-toggle { display: grid; }
 
@@ -2561,7 +2582,6 @@ html[lang="ko"] body {
 
     .site-header { position: absolute; }
 
-    .stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .growth-preview,
     .intro-row,
     .workspace,
@@ -2608,9 +2628,10 @@ html[lang="ko"] body {
     .bento { grid-template-columns: minmax(0, 1fr); }
     .photo-card { min-height: 380px; }
     .stat-row { grid-template-columns: minmax(0, 1fr); }
-    .stacks-band { padding: 56px 18px 24px; border-radius: var(--radius-lg); }
-    .stack-grid { grid-template-columns: minmax(0, 1fr); }
-    .stack-tile { height: 170px; }
+    .stacks-band { padding: 48px 20px 32px; border-radius: var(--radius-lg); }
+    .stack-row { grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; padding: 18px 0; }
+    .stack-used { grid-column: 1 / -1; font-size: 14px; }
+    .stack-name { font-size: 20px; }
 
     .recents { padding-top: 64px; gap: 28px; }
     .recent-row { flex-wrap: wrap; gap: 12px 16px; padding: 18px; }
@@ -2791,27 +2812,19 @@ html[lang="ko"] body {
     display: none !important;
 }
 
-/* 스택 카드 오른쪽 위의 로고. 흰 배경 로고(C·CSS)도 자연스럽게 보이도록 흰 타일 위에 놓습니다. */
+/* 스택 로고. 흰 배경 로고(C·CSS)도 자연스럽게 보이도록 흰 타일 위에 놓습니다. */
 .stack-logo {
-    position: absolute;
-    top: 28px;
-    right: 28px;
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     display: grid;
     place-items: center;
-    border-radius: var(--radius-sm);
+    border-radius: 14px;
     background: var(--surface-card);
-    box-shadow: 0 8px 20px #050f4d33;
-    transition: transform 220ms var(--ease-out);
+    box-shadow: 0 6px 16px #050f4d33;
 }
 
 .stack-logo img {
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
     object-fit: contain;
-}
-
-.stack-tile:hover .stack-logo {
-    transform: rotate(-6deg) scale(1.05);
 }
