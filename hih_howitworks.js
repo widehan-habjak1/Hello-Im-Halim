@@ -863,3 +863,14 @@ if (bioForm) {
         bioForm.reset();
     });
 }
+
+// ==============================
+// 헤더 스크롤 상태
+// ==============================
+// 조금이라도 스크롤하면 헤더에 is-scrolled를 붙여 반투명 배경을 보여줍니다.
+const siteHeader = document.querySelector(".site-header");
+if (siteHeader) {
+    const updateHeader = () => siteHeader.classList.toggle("is-scrolled", window.scrollY > 24);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+}

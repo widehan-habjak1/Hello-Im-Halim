@@ -23,15 +23,15 @@
     // project: 프로젝트 카드가 뒤로 누웠다가 일어남 / pop: 통통 튀며 등장 / fade: 살짝 떠오름
     const motionMap = [
         [".statement-row .eyebrow, .section-head .eyebrow, .awards-intro .eyebrow, .growth-intro .eyebrow", "fade"],
-        [".statement .h2, .section-head .h2, .awards-intro .h2, .growth-intro .h2, .footer-cta .h2, .intro-copy .h2, .stacks-intro .h2", "heading"],
+        [".statement .h2, .section-head .h2, .awards-intro .h2, .growth-intro .h2, .footer-cta .h2, .intro-copy .h2, .stacks-intro .h2, .strength-band .h2", "heading"],
         [".statement .btn, .section-head > p:not(.eyebrow), .awards-intro > p, .awards-intro .btn, .growth-intro .btn, .footer-cta .btn, .stacks-intro p", "rise"],
         [".photo-card, .portrait-card", "clip"],
         [".bento .stat, .stat-row .stat", "pop"],
         [".quote-card", "rise"],
         [".strength-card", "right"],
         [".stacks-band", "zoom"],
-        [".activity-card, .trio .card, .strength-tile", "flip"],
-        [".recent-row, .journey-step, .stack-row", "left"],
+        [".activity-card, .trio .card", "flip"],
+        [".recent-row, .journey-step, .stack-row, .trait-row", "left"],
         [".step-row, .award-row, .journey-detail", "right"],
         [".project-card", "project"],
         [".intro-copy, .how-card, .bio-form, .form-card, .archive-card, .growth-intro", "rise"],
@@ -216,7 +216,7 @@
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     // 카드 위에서 커서를 따라오는 빛
-    document.querySelectorAll(".activity-card, .project-card, .trio .card, .strength-tile").forEach((card) => {
+    document.querySelectorAll(".activity-card, .project-card, .trio .card").forEach((card) => {
         card.classList.add("spotlight");
         card.addEventListener("pointermove", (event) => {
             const rect = card.getBoundingClientRect();

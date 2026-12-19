@@ -373,12 +373,48 @@ html[lang="ko"] body {
 /* =========================================================
    Navigation
    ========================================================= */
+/* 헤더는 스크롤해도 화면 위에 붙어 있습니다.
+   스크롤을 시작하면(.is-scrolled, JS가 붙임) 반투명 흰 배경이 생겨 내용 위에서도 잘 보입니다.
+   배경은 .nav::before에 둡니다. 헤더 자체에 backdrop-filter를 주면
+   모바일 메뉴(position: fixed)의 기준이 헤더로 바뀌어 위치가 어긋나기 때문입니다. */
+html {
+    scroll-padding-top: 110px;
+}
+
 .site-header {
-    position: absolute;
+    position: fixed;
     z-index: 30;
     top: 32px;
     left: 0;
     right: 0;
+    transition: top 300ms var(--ease-out);
+}
+
+.site-header.is-scrolled {
+    top: 14px;
+}
+
+.nav {
+    position: relative;
+}
+
+.nav::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -10px -12px;
+    border-radius: var(--radius-pill);
+    background: #ffffffc7;
+    box-shadow: 0 12px 32px #0d1a661f;
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    pointer-events: none;
+}
+
+.site-header.is-scrolled .nav::before {
+    opacity: 1;
 }
 
 .nav {
@@ -1104,44 +1140,43 @@ html[lang="ko"] body {
     padding: 60px 0 120px;
 }
 
+/* 강점: 스택과 같은 방식의 목록. 순서에 의미가 없으므로 번호를 붙이지 않습니다. */
 .strength-band {
-    padding: 72px 40px 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
-}
-
-.strength-grid {
-    width: 100%;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    align-items: start;
+    gap: 64px;
+    padding: 72px 64px;
 }
 
-.strength-tile {
-    height: 260px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+.trait-list {
+    list-style: none;
 }
 
-.strength-tile:hover {
-    transform: translateY(-4px);
-}
-
-.strength-tile .h2 {
-    font-variant-numeric: tabular-nums;
-}
-
-.strength-tile div {
+.trait-row {
     display: grid;
-    gap: 8px;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 24px;
+    padding: 24px 0;
+    border-top: 1px solid #ffffff26;
 }
 
-.strength-tile div p:last-child {
-    opacity: 0.72;
+.trait-row:last-child {
+    border-bottom: 1px solid #ffffff26;
+}
+
+.trait-name {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+}
+
+.trait-row p {
+    color: #ffffffb3;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 /* =========================================================
@@ -2580,7 +2615,6 @@ html[lang="ko"] body {
         pointer-events: auto;
     }
 
-    .site-header { position: absolute; }
 
     .growth-preview,
     .intro-row,
@@ -2589,7 +2623,7 @@ html[lang="ko"] body {
     .request,
     .awards { grid-template-columns: minmax(0, 1fr); }
     .growth-intro { height: auto; min-height: 320px; }
-    .strength-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .strength-band { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 64px 40px; }
     .trio { grid-template-columns: minmax(0, 1fr); }
     .project-card { grid-template-columns: minmax(0, 1fr); padding: 28px; }
     .project-copy { gap: 32px; }
@@ -2604,7 +2638,7 @@ html[lang="ko"] body {
     body { font-size: 15px; }
 
     .site-header { top: 18px; }
-    .nav-links { top: 72px; }
+    .nav-links { top: 84px; }
     .nav-actions > .btn .btn-label { display: none; }
     .brand { font-size: 16px; }
 
@@ -2649,9 +2683,10 @@ html[lang="ko"] body {
     .intro-stats .stat { width: 100%; }
     .portrait-card { min-height: 440px; }
     .portrait-card img { width: 320px; height: 488px; }
-    .strength-band { padding: 56px 18px 18px; border-radius: var(--radius-lg); }
-    .strength-grid { grid-template-columns: minmax(0, 1fr); }
-    .strength-tile { height: 210px; }
+    .strength-band { padding: 48px 20px 32px; border-radius: var(--radius-lg); }
+    .trait-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 0; }
+    .trait-name { font-size: 20px; }
+    .trait-row p { font-size: 15px; }
 
     .form-card,
     .archive-card,
