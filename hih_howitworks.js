@@ -751,12 +751,12 @@ const journeyDetails = {
     },
     "2026.06": {
         title: "First project experience",
-        activity: "I explored UI structure and user flows while building the Seoul Donghaeng Plaza kiosk project.",
+        activity: "I explored UI structure and user flows while building the Seoul Donghaeng Plaza kiosk project, and earned the ITQ PowerPoint certificate.",
         lesson: "A project needs a structure that real people can use easily, as well as a good-looking interface."
     },
     "2026.07": {
         title: "First hackathon",
-        activity: "I took part in the 2026 Chuncheon Data Hackathon and received the Encouragement Award.",
+        activity: "I took part in the 2026 Chuncheon Data Hackathon and received the Encouragement Award, and earned the Computer Literacy Level 2 certificate.",
         lesson: "Working with real data under a time limit taught me to plan, split the work, and finish."
     },
     "2026.08": {
@@ -766,8 +766,23 @@ const journeyDetails = {
     },
     "2026.09": {
         title: "Building an AI agent",
-        activity: "I designed and tested a small AI agent that can understand a goal, use tools, and continue a task.",
+        activity: "I designed and tested a small AI agent that can understand a goal, use tools, and continue a task. I also launched the Rumaisa School website and redesigned this portfolio, HIH.",
         lesson: "Building with AI requires more than prompts: the goal, context, and verification process all need to be designed."
+    },
+    "2026.10": {
+        title: "Building for my community",
+        activity: "I built Peta Kampung Al Falah, a 3D map of the neighborhood around Masjid Al-Falah Seoul, and CISS Our Mosque Prayer Time, a live prayer-time screen for the mosque.",
+        lesson: "Building for people I know made me think about what they actually need every day."
+    },
+    "2026.11": {
+        title: "AISW Encouragement Award",
+        activity: "I received the Encouragement Award at the National High School Club AISW Competition, earned the AI-POT certificate, and built Samkim Keepr, an app that checks voice changes during meals for people with swallowing difficulties.",
+        lesson: "Technology feels most meaningful when it solves a real problem for someone."
+    },
+    "2026.12": {
+        title: "Building HAI",
+        activity: "I started HAI (Halim Autonomous Intelligence), a multi-agent AI where a core agent hands each request to research, school, developer, business, and personal agents.",
+        lesson: "Splitting one big AI into specialized agents makes each part easier to design, test, and improve."
     }
 };
 
