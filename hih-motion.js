@@ -122,7 +122,8 @@
         const duration = 1400;
         const begin = performance.now();
         const step = (now) => {
-            const progress = easeOutExpo(Math.min((now - begin) / duration, 1));
+            // 첫 프레임의 시각이 begin보다 조금 이를 수 있어서 0~1 사이로 고정합니다(음수 방지).
+            const progress = easeOutExpo(Math.min(Math.max((now - begin) / duration, 0), 1));
             element.textContent = `${Math.round(start + (target - start) * progress)}${suffix}`;
             if (progress < 1) requestAnimationFrame(step);
         };
