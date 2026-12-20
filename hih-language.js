@@ -250,6 +250,7 @@
         ["Logic and data", "로직과 데이터"],
         ["Frontend components", "프론트엔드 컴포넌트"],
         ["My Recents", "나의 최근 활동"],
+        ["11th National High School AISW Competition", "제11회 전국 고등학교 AISW 경진대회"],
         ["I explore ideas and use technology to turn possibilities into real help for people.", "생각을 탐구하고, 기술로 가능성을 구현해 더 나은 도움을 제공한다."],
         ["A Korean-born Indonesian student. Growing up between different cultures taught me to see things from many perspectives, and I’m growing into someone who understands the world through science, web development, and history, and creates new possibilities with technology and design.", "한국 출신 인도네시아 학생으로, 서로 다른 문화 속에서 성장하며 다양한 관점을 배웠고 이제 과학, 웹개발과 역사에서 세상을 이해하고 기술과 디자인으로 새로운 가능성을 만들어 가고 있는 사람으로 성장하고 있다."],
         ["Execution & follow-through", "실행력과 완수 능력"],
@@ -311,7 +312,7 @@
         ["KMF Scholarship", "KMF 장학금"],
         ["Scholarship recipient", "장학생 선발"],
         ["SNU of Education Bilingual Festival", "서울교육대학교 이중언어 축제"],
-        ["Yeongwon Middle School Science Fair", "영원중학교 교내 전람회"],
+        ["Yeongwon Middle School Science Fair", "영원중학교 교내 과학전람회"],
         ["Silver Award", "은상"],
         // 프로젝트
         ["My Portfolio", "나의 포트폴리오"],

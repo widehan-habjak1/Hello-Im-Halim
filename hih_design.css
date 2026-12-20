@@ -1619,8 +1619,10 @@ html {
 }
 
 .award-year {
-    width: 90px;
+    width: 128px;
     flex: none;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
     color: var(--brand-500);
 }
 
