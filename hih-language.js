@@ -379,7 +379,7 @@
         ["e.g. Muhammad Halim", "예: 무함마드 할림"],
         ["e.g. Halim — Builder & Student", "예: 할림 — 만드는 학생"],
         ["e.g. About me, project gallery, contact links, dark mode…", "예: 자기소개, 프로젝트 갤러리, 연락처 링크, 다크 모드…"],
-        ["We’ll reply to your email within a few days.", "며칠 안에 이메일로 답장드릴게요."]
+        ["This is a demo, not a working service. Your request is only saved in this browser and isn’t sent anywhere.", "실제로 작동하는 서비스가 아닌 데모 페이지예요. 요청은 이 브라우저에만 저장되고 어디에도 전송되지 않습니다."]
     ];
 
     // 번호가 붙은 페이지 제목도 같은 사전을 사용합니다.

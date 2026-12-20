@@ -329,6 +329,27 @@ html[lang="ko"] body {
     max-width: 8ch;
 }
 
+/* 사용 언어 통계: 라벨 아래에 작은 국기(인도네시아·한국·영국)를 붙입니다. */
+.stat .stat-label {
+    display: grid;
+    gap: 8px;
+    max-width: none;
+}
+
+.stat .stat-flags {
+    display: flex;
+    gap: 5px;
+    max-width: none;
+}
+
+.stat-flags img {
+    width: 20px;
+    height: 15px;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px #0d1a661a;
+    object-fit: cover;
+}
+
 .stat strong {
     font-size: 30px;
     font-weight: 500;
@@ -2864,4 +2885,11 @@ html {
     width: 30px;
     height: 30px;
     object-fit: contain;
+}
+
+/* 소개 사이트 폼: 데모라는 안내 문구 */
+.form-note {
+    max-width: 46ch;
+    font-size: 13px;
+    line-height: 1.5;
 }
