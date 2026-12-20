@@ -729,20 +729,30 @@ projectCards.forEach((project) => {
 });
 
 // ==============================
-// 12. Growth Journey 데이터
+// 12. My Journey 데이터
 // ==============================
 // 타임라인 카드를 눌렀을 때 오른쪽 "Selected Moment" 카드에 들어갈 내용입니다.
 // 문구는 hih-language.js 사전에서 한국어/영어로 바뀝니다.
 const journeyDetails = {
+    "2025.09": {
+        title: "Back to programming",
+        activity: "I came back to Python, which I had tried briefly in 5th grade, and from then on I started exploring many more kinds of programming.",
+        lesson: "Coming back to something I had stopped showed me how much I actually enjoy building things."
+    },
+    "2026.02": {
+        title: "Started learning web development",
+        activity: "I started learning web development with HTML, CSS, and JavaScript. It sped up even more after I joined TAPIE.",
+        lesson: "Design and coding work together to create one user experience."
+    },
     "2026.03": {
-        title: "Career exploration started",
-        activity: "Career worksheets helped me start organizing my interests and goals.",
-        lesson: "Writing down vague interests makes it easier to choose the next step."
+        title: "Entered Sunrin Internet High School",
+        activity: "I entered Sunrin Internet High School and began studying software in earnest.",
+        lesson: "Being around friends who love building things pushed me to set bigger goals."
     },
     "2026.04": {
-        title: "Started learning web development",
-        activity: "I focused more on building interfaces with HTML, CSS, and JavaScript.",
-        lesson: "Design and coding work together to create one user experience."
+        title: "Joined TAPIE",
+        activity: "I joined TAPIE, a club at my school, and my web development started moving much faster.",
+        lesson: "Learning alongside teammates helps me grow much faster than studying alone."
     },
     "2026.05": {
         title: "Started learning React",
@@ -760,9 +770,9 @@ const journeyDetails = {
         lesson: "Working with real data under a time limit taught me to plan, split the work, and finish."
     },
     "2026.08": {
-        title: "CPU–GPU research",
-        activity: "I researched how CPUs and GPUs are built and why they handle work differently.",
-        lesson: "Understanding the hardware helps explain why some programs run faster than others."
+        title: "Started my first social web service",
+        activity: "I started building the website for Rumaisa School, a Qur'an learning space for Indonesian Muslim children in Korea.",
+        lesson: "Building for a real community means listening first to what the people using it actually need."
     },
     "2026.09": {
         title: "Building an AI agent",
@@ -787,7 +797,7 @@ const journeyDetails = {
 };
 
 // ==============================
-// 13. Growth Journey 클릭 기능
+// 13. My Journey 클릭 기능
 // ==============================
 // 왼쪽 월별 카드를 누르면 오른쪽 상세 내용이 해당 월의 내용으로 바뀝니다.
 const journeySteps = document.querySelectorAll(".journey-step");

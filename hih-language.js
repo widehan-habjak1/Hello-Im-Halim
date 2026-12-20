@@ -12,7 +12,7 @@
         ["All Projects", "전체 프로젝트"],
         ["TAPIE interview acceptance.", "TAPIE 면접 합격."],
         ["Could not save the request in this browser.", "이 브라우저에 요청을 저장하지 못했습니다."],
-        ["Growth Journey", "성장 여정"],
+        ["My Journey", "나의 여정"],
         ["Bio Site", "소개 사이트"],
         ["About", "소개"],
         ["Portfolio", "포트폴리오"],
@@ -153,7 +153,7 @@
         ["Project detail", "프로젝트 상세 내용"],
         ["Project Detail", "프로젝트 상세"],
         ["{description} Tags: {tags}.", "{description} 사용 기술: {tags}."],
-        ["View Growth", "성장 여정 보기"],
+        ["View Growth", "나의 여정 보기"],
         ["A space to reflect on monthly growth and record what I have learned.", "월별 성장 과정을 돌아보고, 배운 점을 기록하는 공간입니다."],
         ["Started taking an interest in web development", "웹 개발에 관심을 가지기 시작"],
         ["AI / computer science exploration", "AI / 컴퓨터공학 탐구"],
@@ -209,7 +209,7 @@
         ["HIH | Career Learning", "HIH | 진로 학습"],
         ["HIH | Skills & Activities", "HIH | 역량과 활동"],
         ["HIH | Projects", "HIH | 프로젝트"],
-        ["HIH | Growth Journey", "HIH | 성장 여정"],
+        ["HIH | My Journey", "HIH | 나의 여정"],
         ["HIH | Bio Site Request", "HIH | 소개 사이트 제작 요청"],
 
         // ---- HIH 3.4 (Figma "HIH UI") ----
@@ -269,7 +269,7 @@
         ["Programming fundamentals", "프로그래밍 기초"],
         ["Last 6 Months", "최근 6개월"],
         ["Rumaisa School Website", "루마이사 학교 웹사이트"],
-        ["Growth Journey — one step at a time", "성장 여정 — 한 걸음씩"],
+        ["My Journey — one step at a time", "나의 여정 — 한 걸음씩"],
         ["See full journey", "전체 여정 보기"],
         ["First project — Seoul Donghaeng Plaza kiosk", "첫 프로젝트 — 서울동행플라자 키오스크"],
         // 나의 소개
@@ -339,7 +339,23 @@
         ["Website for Rumaisa School, a Qur'an learning space for Indonesian Muslim children in Korea.", "한국에 사는 인도네시아 무슬림 어린이를 위한 꾸란 학습 공간, 루마이사 스쿨의 웹사이트."],
         ["CISS Our Mosque Prayer Time", "마스지드 예배시간표"],
         ["A live prayer-time screen for Masjid Al-Falah Seoul with a countdown to the next prayer and donation info.", "서울 알팔라 마스지드의 실시간 기도 시간 화면. 다음 기도까지의 카운트다운과 기부 안내를 보여줍니다."],
-        // 성장 여정
+        // 나의 여정
+        ["Python", "파이썬"],
+        ["Entered Sunrin Internet High School", "선린인터넷고등학교 입학"],
+        ["A new start", "새로운 시작"],
+        ["Joined TAPIE", "TAPIE 합류"],
+        ["Club", "동아리"],
+        ["Started my first social web service", "첫 사회적 웹서비스 개발 시작"],
+        ["Rumaisa School Website", "루마이사 스쿨 웹사이트"],
+        ["I came back to Python, which I had tried briefly in 5th grade, and from then on I started exploring many more kinds of programming.", "초등학교 5학년 때 잠깐 했던 파이썬 프로그래밍으로 다시 돌아왔고, 이때부터 프로그래밍을 더 다양하게 찾아보기 시작했습니다."],
+        ["Coming back to something I had stopped showed me how much I actually enjoy building things.", "한 번 멈췄던 것을 다시 시작하면서, 무언가를 만드는 일을 내가 정말 좋아한다는 것을 알게 되었습니다."],
+        ["I started learning web development with HTML, CSS, and JavaScript. It sped up even more after I joined TAPIE.", "HTML, CSS, JavaScript로 웹 개발을 배우기 시작했습니다. 이후 TAPIE에 들어오고 나서 더 가속화되었습니다."],
+        ["I entered Sunrin Internet High School and began studying software in earnest.", "선린인터넷고등학교에 입학해 본격적으로 소프트웨어를 공부하기 시작했습니다."],
+        ["Being around friends who love building things pushed me to set bigger goals.", "만드는 것을 좋아하는 친구들과 함께하면서 더 큰 목표를 세우게 되었습니다."],
+        ["I joined TAPIE, a club at my school, and my web development started moving much faster.", "교내 동아리 TAPIE에 들어갔고, 이때부터 웹 개발이 훨씬 빠르게 성장하기 시작했습니다."],
+        ["Learning alongside teammates helps me grow much faster than studying alone.", "팀원들과 함께 배우면 혼자 공부할 때보다 훨씬 빠르게 성장할 수 있다는 것을 알게 되었습니다."],
+        ["I started building the website for Rumaisa School, a Qur'an learning space for Indonesian Muslim children in Korea.", "한국에 사는 인도네시아 무슬림 어린이들을 위한 꾸란 학습 공간, 루마이사 스쿨의 웹사이트를 만들기 시작했습니다."],
+        ["Building for a real community means listening first to what the people using it actually need.", "실제 공동체를 위해 만들 때는 먼저 사용하는 사람들이 무엇을 필요로 하는지 들어야 한다는 것을 배웠습니다."],
         ["From returning to programming to building an AI agent — month by month.", "프로그래밍으로 돌아온 순간부터 AI 에이전트를 만들기까지 — 한 달씩."],
         ["Back to programming", "프로그래밍 복귀"],
         ["Started learning web development", "웹 개발을 배우기 시작"],
@@ -383,7 +399,7 @@
     ];
 
     // 번호가 붙은 페이지 제목도 같은 사전을 사용합니다.
-    ["About Me", "Career Learning", "Skills & Activities", "Projects", "Growth Journey", "Bio Site"]
+    ["About Me", "Career Learning", "Skills & Activities", "Projects", "My Journey", "Bio Site"]
         .forEach((title, index) => {
             const korean = messages.find(([english]) => english === title)[1];
             messages.push([`0${index + 2}. ${title}`, `0${index + 2}. ${korean}`]);
